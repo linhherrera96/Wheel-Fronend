@@ -36,7 +36,10 @@ export default {
     background-color: #fff;
     border-radius: 15px;
     height: 500px;
-    width: 50%;
+    width: 60%;
+    @media screen and (max-width: 992px) {
+       width: 80%;
+    }
   }
 }
 </style>
