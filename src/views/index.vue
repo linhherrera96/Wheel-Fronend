@@ -1,81 +1,28 @@
 <template>
-  <div class="home">
-    <div class="rule">
-      <div class="rule__content">
-        <div class="rule__color color-1"></div>
-        <div class="d-flex flex-column">
-          <div class="rule__text rule__text1">1 THẺ CÀO 20k</div>
-          <div class="rule__text">Số lượng: 27600 giải</div>
+  <div class="wheel-wrapper">
+    <div class="wheel-pointer" @click="onClickRotate">Quay</div>
+    <div
+      class="wheel-bg"
+      :style="`transform: rotate(${wheelDeg}deg)`"
+    >
+      <div class="prize-list">
+        <div
+          class="prize-item-wrapper"
+          v-for="(item, index) in prizeList"
+          :key="index"
+        >
+          <div
+            class="prize-item"
+            :style="`transform: rotate(${(360 / prizeList.length) * index}deg) ; border: 1px solid red`"
+          >
+            <div class="prize-name">
+              {{ item.name }}
+            </div>
+            <div class="prize-icon">
+              <img :src="item.icon" style="width: 50px" />
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="rule__content">
-        <div class="rule__color color-2"></div>
-        <div class="d-flex flex-column">
-          <div class="rule__text rule__text1">1 THẺ CÀO 30k</div>
-          <div class="rule__text">Số lượng: 27600 giải</div>
-        </div>
-      </div>
-      <div class="rule__content">
-        <div class="rule__color color-3"></div>
-        <div class="d-flex flex-column">
-          <div class="rule__text rule__text1">1 THẺ CÀO 50K</div>
-          <div class="rule__text">Số lượng: 27600 giải</div>
-        </div>
-      </div>
-      <div class="rule__content">
-        <div class="rule__color color-4"></div>
-        <div class="d-flex flex-column">
-          <div class="rule__text rule__text1">1 THẺ CÀO 100K</div>
-          <div class="rule__text">Số lượng: 27600 giải</div>
-        </div>
-      </div>
-      <div class="rule__content">
-        <div class="rule__color color-5"></div>
-        <div class="d-flex flex-column">
-          <div class="rule__text rule__text1">1 THẺ CÀO 500K</div>
-          <div class="rule__text">Số lượng: 27600 giải</div>
-        </div>
-      </div>
-      <div class="rule__content">
-        <div class="rule__color color-6"></div>
-        <div class="d-flex flex-column">
-          <div class="rule__text rule__text1">1 IPHONE 13</div>
-          <div class="rule__text">Số lượng: 3 giải</div>
-        </div>
-      </div>
-    </div>
-    <div class="wheel">
-      <div class="wheel__inner">
-        <div class="wheel__sec"><div class="test">sss</div></div>
-        <div class="wheel__sec"></div>
-        <div class="wheel__sec"></div>
-        <div class="wheel__sec"></div>
-        <div class="wheel__sec"></div>
-        <div class="wheel__sec"></div>
-      </div>
-      <div class="wheel__arrow">
-        <button class="wheel__button">QUAY</button>
-      </div>
-      <div class="my-4 text-center">Số lượt quay còn lại: 1</div>
-    </div>
-
-    <div class="popup">
-      <div class="popup__container">
-        <div class="popup__emotion">
-          <i class="fas fa-meh"></i>
-        </div>
-        <p class="popup__note"></p>
-      </div>
-    </div>
-    <div class="congratulation">
-      <div class="congratulation__container">
-        <div class="congratulation__close">
-          <i class="fas fa-times"></i>
-        </div>
-        <div class="congratulation__emotion">
-          <i class="fas fa-smile"></i>
-        </div>
-        <p class="congratulation__note">CHÚC MỪNG BẠN ĐÃ TRÚNG 1 NHÀ LẦU</p>
       </div>
     </div>
   </div>
@@ -84,6 +31,13 @@
 <script>
 // @ is an alias to /src
 import { mapActions, mapGetters } from "vuex";
+import img20k from "../assets/img/20k.jpeg";
+import img50k from "../assets/img/50k.jpeg";
+import img100k from "../assets/img/100k.jpeg";
+import img500k from "../assets/img/500k.jpeg";
+import img30k from "../assets/img/30k.png";
+import imgIP13 from "../assets/img/ip13.png";
+import { Api } from "../utils/http-common";
 
 export default {
   name: "Home",
@@ -96,227 +50,204 @@ export default {
   },
   data() {
     return {
-      testENV: process.env.VUE_APP_ROOT_API,
+      freeze: false,
+      rolling: false,
+      wheelDeg: 0,
+      prizeNumber: 6,
+      img20k,
+      img50k,
+      img30k,
+      img100k,
+      img500k,
+      imgIP13,
+      prizeListOrigin: [
+        {
+          icon: img20k,
+          value: 20,
+          name: "20.000",
+        },
+        {
+          icon: img30k,
+          value: 30,
+          name: "30.000",
+        },
+        {
+          icon: img50k,
+          value: 50,
+          name: "50.000",
+        },
+        {
+          icon: img100k,
+          value: 100,
+          name: "100.000",
+        },
+        {
+          icon: img500k,
+          value: 500,
+          name: "500.000",
+        },
+        {
+          icon: imgIP13,
+          value: 0,
+          name: "Iphone 13",
+        },
+      ],
+      giftName: "",
+      rangeBefore: 0,
     };
   },
   computed: {
-    ...mapGetters({
-      status: "status",
-    }),
-  },
-  created() {
-    this.testENV = process.env.VUE_APP_ROOT_API;
+    prizeList() {
+      return this.prizeListOrigin.slice(0, this.prizeNumber);
+    },
   },
   methods: {
-    // setTurn() {
-    //   var value = 0;
-    //   var countClicked = 0;
-    //   var clicked = false;
-    // },
+    async onClickRotate() {
+    const a = document.getElementsByClassName("wheel-bg")[0];
+    a.classList.remove("set-wheel-bg");
+      if (this.rolling) {
+        return;
+      }
+      // const result = Math.floor(Math.random() * this.prizeList.length);
+      // this.roll(result);
+
+      await Api.requestServer
+        .get("/rewards/random")
+        .then((response) => {
+          const { data } = response;
+          if (data.success) {
+            const prize = parseInt(data.data.prize);
+            const range = parseInt(data.data.range);
+            this.roll(prize, range);
+          } else {
+            this.message = data.message;
+            setTimeout(() => {
+              this.message = "";
+            }, 3000);
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+    },
+    roll(prize, range) {
+      this.rolling = true;
+      const { wheelDeg, prizeList } = this;
+
+      this.wheelDeg =
+        wheelDeg -
+        wheelDeg % 360 +
+        6 * 360 +
+        (360 - 360 / range);
+              for (let i = 0; i < this.prizeListOrigin.length; i++) {
+        if (prize === this.prizeListOrigin[i].value) {
+          this.giftName = this.prizeListOrigin[i].name
+        }
+      }
+      setTimeout(() => {
+        this.rolling = false;
+        alert("Chúc mừng bạn đã trúng:" + this.giftName + "VNĐ");
+        const a = document.getElementsByClassName("wheel-bg")[0];
+        a.classList.add("set-wheel-bg");
+        this.wheelDeg = 0
+      }, 4500);
+    },
+  },
+  watch: {
+    prizeNumber() {
+      this.freeze = true;
+      this.wheelDeg = 0;
+
+      setTimeout(() => {
+        this.freeze = false;
+      }, 0);
+    },
   },
 };
 </script>
 <style lang="scss" scoped>
-.home {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-family: "Open sans", sans-serif;
+html {
+  background: #dd7c7d;
 }
-.rule {
-  margin: 0 50px;
-  &__content {
-    display: flex;
+
+.wheel-wrapper {
+  width: 300px;
+  height: 300px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.wheel-pointer {
+  width: 60px;
+  height: 60px;
+  border-radius: 1000px;
+  background: yellow;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  line-height: 60px;
+  z-index: 10;
+  cursor: pointer;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: -32px;
+    left: 50%;
+    border-width: 0 8px 40px;
+    border-style: solid;
+    border-color: transparent transparent yellow;
+    transform: translateX(-50%);
   }
-  &__color {
-    width: 50px;
-    height: 50px;
-    margin: 0 20px 20px 0;
-  }
-  &__text1 {
-    font-weight: 700;
-  }
-  .color-1 {
-    background-color: #16a085;
-  }
-  .color-2 {
-    background-color: #2980b9;
-  }
-  .color-3 {
-    background-color: #34495e;
-  }
-  .color-4 {
-    background-color: #f39c12;
-  }
-  .color-5 {
-    background-color: #d35400;
-  }
-  .color-6 {
-    background-color: #c0392b;
+}
+.wheel-bg {
+  width: 100%;
+  height: 100%;
+  border-radius: 1000px;
+  overflow: hidden;
+  transition: transform 4s ease-in-out;
+  background: #7eef97;
+
+  &.freeze {
+    transition: none;
+    background: red;
   }
 }
 
-.wheel {
-  width: 312px;
-  height: 312px;
-  border-radius: 50%;
-  border: solid 6px #fff;
-  box-shadow: 0 4px 9px 0 rgba(0, 0, 0, 0.1);
+.set-wheel-bg {
+  transition: transform 0s ease-in-out;
+}
+
+.prize-list {
+  width: 100%;
+  height: 100%;
   position: relative;
-  &__inner {
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    position: relative;
-    overflow: hidden;
-    transition: cubic-bezier(0.19, 1, 0.22, 1) 5s;
-  }
-  &__sec {
-    position: absolute;
-    top: 0;
-    left: 62px;
-    width: 0;
-    height: 0;
-    border: solid;
-    border-width: 150px 88px 0;
-    border-color: transparent;
-    transform-origin: 50% 100%;
-    &:nth-child(1) {
-      border-top-color: #16a085;
-    }
-    &:nth-child(2) {
-      border-top-color: #2980b9;
-      transform: rotate(60deg);
-    }
-    &:nth-child(3) {
-      border-top-color: #34495e;
-      transform: rotate(120deg);
-    }
-    &:nth-child(4) {
-      border-top-color: #f39c12;
-      transform: rotate(180deg);
-    }
-    &:nth-child(5) {
-      border-top-color: #d35400;
-      transform: rotate(240deg);
-    }
-    &:nth-child(6) {
-      border-top-color: #c0392b;
-      transform: rotate(300deg);
-    }
-  }
-  &__text {
-    margin: 70px 0 0 70px;
-  }
-  &__arrow {
-    width: 70px;
-    height: 70px;
-    background: #fff;
-    position: absolute;
-    top: 121px;
-    left: 115px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: "Open sans", sans-serif;
-    &::after {
-      content: "";
-      position: absolute;
-      width: 0;
-      height: 0;
-      border: solid;
-      border-width: 0 10px 20px;
-      border-color: transparent;
-      border-bottom-color: #fff;
-      top: -15px;
-      left: 25px;
-    }
-  }
-  &__button {
-    width: 60px;
-    height: 60px;
-    background-color: lightgray;
-    border: none;
-    border-radius: 50%;
-    cursor: pointer;
-    transition: 0.3s;
-    font-weight: 600;
-    font-size: 18px;
-    &:hover {
-      color: #27ae60;
-    }
-    &:active {
-      border: solid 3px rgba(0, 0, 0, 0.1);
-      font-size: 15px;
-    }
-  }
+  text-align: center;
 }
 
-.popup {
-  position: fixed;
-  width: 30vw;
+.prize-item-wrapper {
+  position: absolute;
   top: 0;
   left: 50%;
-  transform: translate(-50%, -110%);
-  background: #fff;
-  box-shadow: 0 4px 9px 0 rgba($color: #000000, $alpha: 0.1);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 30px 20px;
-  transition: all 0.5s;
-  opacity: 0;
-  &.active {
-    transform: translate(-50%, 0);
-    opacity: 1;
-  }
-  &__emotion {
-    color: #f39c12;
-    text-align: center;
-    font-size: 30px;
-    margin: 0 0 25px 0;
-  }
-  &__note {
-    text-align: center;
-  }
+  transform: translateX(-50%);
+  width: 150px;
+  height: 150px;
 }
 
-.congratulation {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba($color: #000000, $alpha: 0.2);
-  display: none;
-  &__container {
-    width: 40vw;
-    padding: 30px;
-    background-color: #fff;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+.prize-item {
+  width: 100%;
+  height: 100%;
+  transform-origin: bottom;
+
+  .prize-name {
+    padding: 16px 0;
   }
-  &__close {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    color: #c0392b;
-    cursor: pointer;
-    transition: all 0.5s;
-    &:hover {
-      transform: rotate(360deg);
-    }
-  }
-  &__emotion {
-    color: #f39c12;
-    text-align: center;
-    margin: 0 0 20px 0;
-  }
-  &__note {
-    text-align: center;
+
+  .prize-icon {
   }
 }
 </style>

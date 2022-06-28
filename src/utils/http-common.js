@@ -4,13 +4,13 @@ const requestServer = axios.create({
   baseURL: process.env.VUE_APP_ROOT_API,
   timeout: 600000,
   headers: {
-    "Content-Type": "multipart/form-data",
+    "Content-Type": "application/json",
   },
 });
 
 requestServer.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('token');
+    const token = localStorage.getItem('token_user');
 
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;

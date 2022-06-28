@@ -22,7 +22,7 @@
             <label>Tên tài khoản</label>
             <input
               placeholder="Tên tài khoản"
-              v-model="username"
+              v-model="name"
               class="form-input p-2"
             />
           </div>
@@ -36,7 +36,13 @@
             />
           </div>
           <div class="w-100">
-            <b-button class="px-4 w-100" type="submit">Đăng nhập</b-button>
+            <b-button
+              class="px-4 w-100"
+              type="submit"
+              v-on:keyup.enter="handleSubmit"
+              @click="handleSubmit"
+              >Đăng nhập</b-button
+            >
           </div>
         </div>
       </div>
@@ -46,15 +52,49 @@
 
 <script>
 import loginImg from "../assets/img/login-img.png";
+import { Api } from "../utils/http-common";
 export default {
   name: "login",
   layout: "auth",
   data() {
     return {
       loginImg,
-      username: "",
+      name: "",
       password: "",
     };
+  },
+
+  methods: {
+    async handleSubmit() {
+      this.submitted = true;
+      this.submitted = false;
+      const data = {
+        name: this.name,
+        password: this.password,
+      };
+      await Api.requestServer
+        .post("/login", data)
+        .then((response) => {
+          const { data } = response;
+          if (data.success) {
+            localStorage.setItem("token_user", data.data.access_token);
+            localStorage.setItem("account_id", data.data.account_id);
+            localStorage.setItem("type", data.data.type);
+            this.$router.push("/");
+          } else {
+            this.message = data.message;
+            setTimeout(() => {
+              this.message = "";
+            }, 3000);
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+    },
+    toggleShow() {
+      this.showPassword = !this.showPassword;
+    },
   },
 };
 </script>
@@ -88,6 +128,5 @@ export default {
   .form-login-left {
     display: none !important;
   }
-
 }
 </style>
