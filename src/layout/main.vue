@@ -1,16 +1,16 @@
 <template>
-  <div class="text-center">
-    <img alt="Vue logo" src="../assets/img/logo.png">
+  <div class="d-flex justify-content-center align-items-center layoutMain">
     <slot />
   </div>
 </template>
 
 <script>
-export default {
-
-}
+export default {};
 </script>
 
-<style>
-
+<style lang="scss">
+.layoutMain {
+  min-height: 100vh;
+  width: 100%;
+}
 </style>
