@@ -13,7 +13,7 @@
           >
             <div class="canvas-bg">
               <img
-                src="../assets/img/wheel.png"
+                src="../assets/img/wheel1.jpg"
                 alt=""
                 class="canvas"
                 style="
@@ -97,7 +97,7 @@ export default {
   auth: "user",
   head() {
     return {
-      title: "Home",
+      title: "Lucky Draw",
     };
   },
   data() {
@@ -561,8 +561,8 @@ export default {
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  color: #f4e9cc;
-  background-color: #e44025;
+  color: #4a4a4a;
+  background-color: #e8de12;
   line-height: 80px;
   text-align: center;
   font-size: 20px;
@@ -584,7 +584,7 @@ export default {
     border-width: 30px;
     border-style: solid;
     border-color: transparent;
-    border-bottom-color: #e44025;
+    border-bottom-color: #e8de12;
   }
 }
 
