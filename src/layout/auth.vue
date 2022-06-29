@@ -14,7 +14,6 @@ export default {
       email: "",
       password: "",
       isRemember: false,
-      loginImg: loginImg,
     };
   },
   created() {},

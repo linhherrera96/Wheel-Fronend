@@ -1,16 +1,9 @@
 <template>
   <div class="form-login row h-100">
     <div
-      class="
-        form-login-left
-        col-lg-5
-        h-100
-        d-flex
-        justify-content-center
-        align-items-center
-      "
+      class="form-login-left col-lg-5 h-100 d-flex justify-content-center align-items-center"
     >
-      <img :src="loginImg" class="w-75" />
+      <img src="../../assets/img/login-img.png" class="w-75" />
     </div>
     <div class="form-login-right col-12 col-lg-7 h-100">
       <div class="d-flex justify-content-center align-items-center w-100 h-100">
@@ -51,19 +44,29 @@
 </template>
 
 <script>
-import loginImg from "../../assets/img/login-img.png";
+// import loginImg from "../../assets/img/login-img.png";
 import { Api } from "../../utils/http-common";
 export default {
   name: "adminLogin",
   layout: "auth",
   data() {
     return {
-      loginImg,
+      // loginImg,
       name: "",
       password: "",
     };
   },
-
+  created() {
+    const tokenAdmin = localStorage.getItem("token_admin");
+    const tokenUser = localStorage.getItem("token_user");
+    if (tokenAdmin) {
+      this.$router.push("/dashboard");
+      location.reload();
+    } else if (tokenUser) {
+      this.$router.push("/");
+      location.reload();
+    }
+  },
   methods: {
     async handleSubmit() {
       this.submitted = true;
@@ -80,7 +83,8 @@ export default {
             localStorage.setItem("token_admin", data.data.access_token);
             localStorage.setItem("account_id", data.data.account_id);
             localStorage.setItem("type", data.data.type);
-            this.$router.push("/");
+            this.$router.push("/dashboard");
+            location.reload();
           } else {
             this.message = data.message;
             setTimeout(() => {

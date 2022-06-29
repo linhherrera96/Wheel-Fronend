@@ -13,6 +13,9 @@ export default {};
   position: relative;
   min-height: 100vh;
   background: #220351 none repeat scroll 0 0;
+  // background: transparent url("../assets/img/bg.png") repeat-x scroll 0 0;
+  background-repeat: no-repeat;
+  background-size: contain;
   &:before {
     background: transparent url("../assets/img/wheel-left.png") repeat-x scroll
       0 0;

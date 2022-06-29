@@ -1,24 +1,39 @@
-import Vue from 'vue'
-import Vuex from 'vuex'
+import Vue from "vue";
+import Vuex from "vuex";
+import { Api } from "../utils/http-common";
 
-Vue.use(Vuex)
+Vue.use(Vuex);
 
 export default new Vuex.Store({
   state: {
     status: false,
+    listHistory: [],
   },
   getters: {
     status: (state) => state.status,
+    listHistory: (state) => state.listHistory,
   },
   mutations: {
     // Setters
     set(state, [variable, value]) {
-      state[variable] = value
+      state[variable] = value;
     },
   },
   actions: {
     setStatus({ commit }, data) {
-      commit("set", ["status", data])
+      commit("set", ["status", data]);
+    },
+
+    getListHistory({ commit }) {
+      Api.requestServer1
+        .get(`admin/reward-histories/list`)
+        .then((response) => {
+          const { data } = response;
+          if (data.success) {
+            commit("set", ["listHistory", data.data]);
+          }
+        })
+        .catch((error) => {});
     },
   },
-})
+});
