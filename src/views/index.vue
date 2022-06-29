@@ -12,7 +12,9 @@
             :style="`transform: rotate(${wheelDeg}deg); transition-duration: ${duration}s;`"
           >
             <div class="canvas-bg">
-              <div
+              <img
+                src="../assets/img/wheel.png"
+                alt=""
                 class="canvas"
                 style="
                   display: block;
@@ -23,7 +25,7 @@
                   height: 496px;
                   cursor: inherit;
                 "
-              ></div>
+              />
             </div>
           </div>
           <div class="wheel-pointer" v-if="!isRotate" @click="checkRotate">
@@ -72,6 +74,7 @@
       class="statistics-layout d-flex w-100 justify-content-center align-items-center"
     >
       <b-button class="w-60" @click="saveCustomer">Lưu</b-button>
+      <b-button class="w-60 mx-3" @click="logout()">Đăng xuất</b-button>
     </div>
   </div>
 </template>
@@ -214,6 +217,11 @@ export default {
     },
   },
   methods: {
+    logout() {
+      this.$router.push("/login");
+      location.reload();
+    },
+
     saveCustomer() {
       if (this.customer_code === "") {
         Swal.fire({
@@ -459,8 +467,8 @@ export default {
       position: relative;
       z-index: 5;
       border: 1px solid rgba(51, 51, 51, 0);
-      background: transparent url("../assets/img/wheel.png") no-repeat scroll
-        center 0;
+      // background: transparent url("../assets/img/wheel.png") no-repeat scroll
+      //   center 0;
     }
   }
   #wheel-spin-bt {
@@ -622,6 +630,48 @@ input::-webkit-inner-spin-button {
 input[type="number"] {
   -moz-appearance: textfield;
 }
+@media only screen and (max-width: 767px) {
+  .wheel-spin-wr {
+    padding: 40px 0 78px;
+  }
+  .wheel-spin {
+    margin-top: 20px;
+    &:before {
+      background-size: 80% !important;
+      height: 115px !important;
+      top: -40px !important;
+    }
+    // &:after {
+    //   left: 50%;
+    //   margin-left: 0;
+    //   background-size: 100%;
+    //   -webkit-transform: translate(-50%);
+    //   transform: translate(-50%);
+    //   bottom: -115px;
+    //   width: 300px;
+    // }
+  }
+  .wheel-spin-wr {
+    &:before {
+      display: none !important;
+    }
+    &:after {
+      display: none !important;
+    }
+  }
+  .wheel-pointer {
+    width: 50px !important;
+    height: 50px !important;
+  }
+  .statistics-layout {
+    &:before {
+      display: none;
+    }
+    &:after {
+      display: none;
+    }
+  }
+}
 
 @media only screen and (max-width: 639px) {
   .wheel-spin-wr {
@@ -632,11 +682,51 @@ input[type="number"] {
       display: none;
     }
   }
+  .wheel-spin {
+    height: 400px !important;
+    width: 400px !important;
+    &:after {
+      bottom: -105px !important;
+      width: 400px !important;
+      left: 50% !important;
+      margin-left: 0 !important;
+      background-size: 100% !important;
+      -webkit-transform: translate(-50%) !important;
+      transform: translate(-50%) !important;
+    }
+  }
+
+  .wheel-title {
+    margin: 15px auto 0px !important;
+    background-size: 100% !important;
+    width: 100% !important;
+    &:after {
+      display: none !important;
+    }
+  }
+  .canvas {
+    width: 280px !important;
+    height: 280px !important;
+  }
+
+  .wheel-pointer {
+    line-height: 50px;
+    &:after {
+      border-width: 20px;
+      top: -60%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
 }
 @media only screen and (max-width: 479px) {
   .wrapper {
     padding-left: 15px;
     padding-right: 15px;
+  }
+  .wheel-spin {
+    height: 280px !important;
+    width: 280px !important;
   }
 }
 </style>
