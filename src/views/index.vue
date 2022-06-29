@@ -1,10 +1,7 @@
 <template>
-  <div class="wheel-wrapper">
+  <!-- <div class="wheel-wrapper">
     <div class="wheel-pointer" @click="onClickRotate">Quay</div>
-    <div
-      class="wheel-bg"
-      :style="`transform: rotate(${wheelDeg}deg)`"
-    >
+    <div class="wheel-bg" :style="`transform: rotate(${wheelDeg}deg)`">
       <div class="prize-list">
         <div
           class="prize-item-wrapper"
@@ -13,7 +10,7 @@
         >
           <div
             class="prize-item"
-            :style="`transform: rotate(${(360 / prizeList.length) * index}deg) ; border: 1px solid red`"
+            :style="`transform: rotate(${(360 / prizeList.length) * index}deg)`"
           >
             <div class="prize-name">
               {{ item.name }}
@@ -23,6 +20,61 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </div> -->
+  <div class="w-100">
+    <div class="wrapper clearfix">
+      <div class="wheel-title-wr text-center">
+        <h2 class="wheel-title">Vòng quay vi diệu</h2>
+      </div>
+      <div class="wheel-spin-wr">
+        <div class="wheel-spin">
+          <div id="wheel-spin" class="wheel-spin-inner">
+            <div class="canvas-bg" style="transform: rotate(360deg)">
+              <div
+                class="canvas"
+                style="
+                  display: block;
+                  touch-action: none;
+                  user-select: none;
+                  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+                  width: 496px;
+                  height: 496px;
+                  cursor: inherit;
+                "
+              ></div>
+            </div>
+          </div>
+          <div class="wheel-pointer" @click="onClickRotate">Quay</div>
+        </div>
+      </div>
+    </div>
+    <div
+      id="statistics"
+      class="statistics-layout w-100 d-flex justify-content-center align-items-center"
+    >
+      <div
+        class="d-flex align-items-center p-3"
+        style="border: 3px solid #10bed9; width: 300px"
+      >
+        <div class="w-60">Mã Khách hàng:</div>
+        <b-form-input
+          v-model="customer_code"
+          style="background: unset; border: unset"
+          class="w-50"
+        ></b-form-input>
+      </div>
+      <div
+        class="d-flex align-items-center p-3"
+        style="border: 3px solid #10bed9; width: 300px"
+      >
+        <div class="w-60">Sản lượng mua:</div>
+        <b-form-input
+          v-model="amount"
+          style="background: unset; border: unset"
+          class="w-50"
+        ></b-form-input>
       </div>
     </div>
   </div>
@@ -48,8 +100,63 @@ export default {
       title: "Home",
     };
   },
+  // components: {
+  //   Wheel,
+  // },
   data() {
     return {
+      amount: 0,
+      customer_code: "",
+      gift: 1,
+      logo: {
+        width: 100,
+        height: 120,
+        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Vue.js_Logo_2.svg/2367px-Vue.js_Logo_2.svg.png",
+      },
+      data: [
+        {
+          id: 1,
+          value: "Gift 1",
+          bgColor: "#454444",
+          color: "#ffffff",
+        },
+        {
+          id: 2,
+          value: "Gift 2",
+          bgColor: "#fda12a",
+          color: "#ffffff",
+        },
+        {
+          id: 3,
+          value: "Gift 3",
+          bgColor: "#e0703d",
+          color: "#ffffff",
+        },
+        {
+          id: 4,
+          value: "Gift 4",
+          bgColor: "#454444",
+          color: "#ffffff",
+        },
+        {
+          id: 5,
+          value: "Gift 5",
+          bgColor: "#fda12a",
+          color: "#ffffff",
+        },
+        {
+          id: 6,
+          value: "Gift 6",
+          bgColor: "#e0703d",
+          color: "#ffffff",
+        },
+        {
+          id: 7,
+          value: "Gift 7",
+          bgColor: "#e0703d",
+          color: "#ffffff",
+        },
+      ],
       freeze: false,
       rolling: false,
       wheelDeg: 0,
@@ -103,8 +210,8 @@ export default {
   },
   methods: {
     async onClickRotate() {
-    const a = document.getElementsByClassName("wheel-bg")[0];
-    a.classList.remove("set-wheel-bg");
+      const a = document.getElementsByClassName("wheel-bg")[0];
+      a.classList.remove("set-wheel-bg");
       if (this.rolling) {
         return;
       }
@@ -135,13 +242,10 @@ export default {
       const { wheelDeg, prizeList } = this;
 
       this.wheelDeg =
-        wheelDeg -
-        wheelDeg % 360 +
-        6 * 360 +
-        (360 - 360 / range);
-              for (let i = 0; i < this.prizeListOrigin.length; i++) {
+        wheelDeg - (wheelDeg % 360) + 6 * 360 + (360 - 360 / range);
+      for (let i = 0; i < this.prizeListOrigin.length; i++) {
         if (prize === this.prizeListOrigin[i].value) {
-          this.giftName = this.prizeListOrigin[i].name
+          this.giftName = this.prizeListOrigin[i].name;
         }
       }
       setTimeout(() => {
@@ -149,7 +253,7 @@ export default {
         alert("Chúc mừng bạn đã trúng:" + this.giftName + "VNĐ");
         const a = document.getElementsByClassName("wheel-bg")[0];
         a.classList.add("set-wheel-bg");
-        this.wheelDeg = 0
+        this.wheelDeg = 0;
       }, 4500);
     },
   },
@@ -166,55 +270,225 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
-html {
-  background: #dd7c7d;
+.wrapper {
+  max-width: 1140px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: 100%;
+  &:before {
+    display: table;
+    content: " ";
+  }
+  &:after {
+    display: table;
+    content: " ";
+  }
+  .wheel-title {
+    background: transparent url("../assets/img/wheel-title.png") no-repeat
+      scroll center 0;
+    display: inline-block;
+    font-size: 47px;
+    font-weight: bold;
+    margin: 20px auto 0px;
+    text-indent: -999em;
+    text-transform: uppercase;
+    width: 465px;
+    position: relative;
+    &:after {
+      content: "";
+      display: block;
+      background: transparent url("../assets/img/w-title-bd.png") repeat-x
+        scroll center 0;
+      height: 17px;
+      margin-top: -4px;
+    }
+  }
+  .wheel-description {
+    font-size: 12px;
+    margin: 0;
+    color: white;
+  }
+  .wheel-spin-wr {
+    padding: 30px 0 78px;
+    position: relative;
+    margin-bottom: 35px;
+    &:before {
+      background: transparent url("../assets/img/w-left.png") no-repeat scroll 0
+        0;
+      width: 200px;
+      height: 350px;
+      top: -20px;
+      left: 45px;
+      content: "";
+      display: block;
+      position: absolute;
+    }
+    &:after {
+      background: transparent url("../assets/img/w-right.png") no-repeat scroll
+        0 0;
+      width: 159px;
+      height: 228px;
+      top: 20px;
+      right: 70px;
+      content: "";
+      display: block;
+      position: absolute;
+    }
+  }
+  .wheel-spin {
+    height: 496px;
+    margin: 0 auto;
+    position: relative;
+    width: 496px;
+    z-index: 2;
+    &:before {
+      background: transparent url("../assets/img/wheel-bgt.png") no-repeat
+        scroll center 0;
+      height: 70px;
+      top: -30px;
+      width: 100%;
+      content: "";
+      display: block;
+      position: absolute;
+      z-index: 0;
+    }
+    &:after {
+      background: transparent url("../assets/img/wheel-bgb.png") no-repeat
+        scroll center 0;
+      bottom: -78px;
+      height: 148px;
+      width: 578px;
+      left: 50%;
+      margin-left: -289px;
+      content: "";
+      display: block;
+      position: absolute;
+      z-index: 0;
+    }
+    .canvas {
+      border-radius: 50%;
+      max-height: 100%;
+      max-width: 100%;
+      position: relative;
+      z-index: 5;
+      border: 1px solid rgba(51, 51, 51, 0);
+      background: transparent url("../assets/img/wheel.png") no-repeat scroll
+        center 0;
+    }
+  }
+  #wheel-spin-bt {
+    display: block;
+    width: 80px;
+    height: 80px;
+    background: transparent;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 9;
+    margin: -40px 0 0 -40px;
+    border-radius: 50%;
+    cursor: pointer;
+  }
 }
 
-.wheel-wrapper {
-  width: 300px;
-  height: 300px;
-  position: absolute;
-  top: 50%;
+.statistics-layout {
+  position: relative;
+  color: white;
+  padding-bottom: 100px;
+  &:before {
+    background: transparent url("../assets/img/sta-left.png") no-repeat scroll 0
+      0;
+    content: "";
+    display: block;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    width: 120px;
+    z-index: 0;
+    left: 0;
+  }
+  &:after {
+    background: transparent url("../assets/img/sta-left.png") no-repeat scroll 0
+      0;
+    content: "";
+    display: block;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    width: 120px;
+    z-index: 0;
+    right: 0;
+    transform: scaleX(-1);
+  }
+}
+.sta {
+  border: 3px solid #10bed9;
+  border-radius: 20px;
+  max-width: 824px;
+  margin: 0 auto;
+  padding: 0 30px;
+  box-shadow: 0 0 12px rgb(16 190 217 / 90%),
+    inset 0 0 10px rgb(16 190 217 / 85%);
+  -moz-box-shadow: 0 0 12px rgba(16, 190, 217, 0.9),
+    inset 0 0 10px rgba(16, 190, 217, 0.85);
+  -webkit-box-shadow: 0 0 12px rgb(16 190 217 / 90%),
+    inset 0 0 10px rgb(16 190 217 / 85%);
+}
+.sta-wr {
+  padding: 60px 0 65px;
+  position: relative;
+}
+.sta-wr > span:first-child {
   left: 50%;
-  transform: translate(-50%, -50%);
+  margin-left: -280px;
+}
+.sta-wr > span {
+  background-color: #0fbfd9;
+  display: block;
+  height: 60px;
+  position: absolute;
+  top: 0;
+  width: 2px;
+  box-shadow: 0 0 12px rgb(16 190 217 / 90%), 0 0 12px rgb(16 190 217 / 90%);
+  -moz-box-shadow: 0 0 12px rgba(16, 190, 217, 0.9),
+    0 0 12px rgba(16, 190, 217, 0.9);
+  -webkit-box-shadow: 0 0 12px rgb(16 190 217 / 90%),
+    0 0 12px rgb(16 190 217 / 90%);
 }
 
 .wheel-pointer {
-  width: 60px;
-  height: 60px;
-  border-radius: 1000px;
-  background: yellow;
+  cursor: pointer;
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
+  z-index: 3;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  color: #f4e9cc;
+  background-color: #e44025;
+  line-height: 80px;
   text-align: center;
-  line-height: 60px;
-  z-index: 10;
-  cursor: pointer;
+  font-size: 20px;
+  text-shadow: 0 -1px 1px rgb(0 0 0 / 60%);
+  box-shadow: 0 3px 5px rgb(0 0 0 / 60%);
+  text-decoration: none;
+  z-index: 9999;
 
   &::after {
-    content: "";
     position: absolute;
-    top: -32px;
-    left: 50%;
-    border-width: 0 8px 40px;
+    display: block;
+    content: "";
+    left: 10px;
+    top: -46px;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    border-width: 30px;
     border-style: solid;
-    border-color: transparent transparent yellow;
-    transform: translateX(-50%);
-  }
-}
-.wheel-bg {
-  width: 100%;
-  height: 100%;
-  border-radius: 1000px;
-  overflow: hidden;
-  transition: transform 4s ease-in-out;
-  background: #7eef97;
-
-  &.freeze {
-    transition: none;
-    background: red;
+    border-color: transparent;
+    border-bottom-color: #e44025;
   }
 }
 
@@ -234,8 +508,8 @@ html {
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 150px;
-  height: 150px;
+  width: 300px;
+  height: 300px;
 }
 
 .prize-item {
