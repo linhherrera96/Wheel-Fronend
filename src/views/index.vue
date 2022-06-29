@@ -35,25 +35,13 @@
     </div>
     <div
       id="statistics"
-      class="
-        statistics-layout
-        w-100
-        d-flex
-        justify-content-center
-        align-items-center
-      "
+      class="statistics-layout w-100 d-flex justify-content-center align-items-center"
     >
       Bạn có {{ totalTurn }} lượt quay
     </div>
     <div
       id="statistics"
-      class="
-        statistics-layout
-        w-100
-        d-flex
-        justify-content-center
-        align-items-center
-      "
+      class="statistics-layout w-100 d-flex justify-content-center align-items-center"
     >
       <div
         class="d-flex align-items-center p-3"
@@ -81,13 +69,7 @@
       </div>
     </div>
     <div
-      class="
-        statistics-layout
-        d-flex
-        w-100
-        justify-content-center
-        align-items-center
-      "
+      class="statistics-layout d-flex w-100 justify-content-center align-items-center"
     >
       <b-button class="w-60" @click="saveCustomer">Lưu</b-button>
     </div>
@@ -217,6 +199,14 @@ export default {
       rangeBefore: 0,
       totalTurn: 0,
     };
+  },
+  created() {
+    const token = localStorage.getItem("token_user");
+    if (token) {
+    } else {
+      this.$router.push("/login");
+      location.reload();
+    }
   },
   computed: {
     prizeList() {
@@ -572,6 +562,7 @@ export default {
   box-shadow: 0 3px 5px rgb(0 0 0 / 60%);
   text-decoration: none;
   z-index: 9999;
+  cursor: pointer;
 
   &::after {
     position: absolute;
@@ -630,5 +621,22 @@ input::-webkit-inner-spin-button {
 /* Firefox */
 input[type="number"] {
   -moz-appearance: textfield;
+}
+
+@media only screen and (max-width: 639px) {
+  .wheel-spin-wr {
+    &:before {
+      display: none;
+    }
+    &:after {
+      display: none;
+    }
+  }
+}
+@media only screen and (max-width: 479px) {
+  .wrapper {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
 }
 </style>

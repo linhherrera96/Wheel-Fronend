@@ -1,14 +1,7 @@
 <template>
   <div class="form-login row h-100">
     <div
-      class="
-        form-login-left
-        col-lg-5
-        h-100
-        d-flex
-        justify-content-center
-        align-items-center
-      "
+      class="form-login-left col-lg-5 h-100 d-flex justify-content-center align-items-center"
     >
       <img :src="loginImg" class="w-75" />
     </div>
@@ -19,6 +12,7 @@
             <h4>Đăng nhập nhà phân phối</h4>
           </div>
           <div class="w-100 d-flex flex-column my-3">
+            <div class="error text-center">{{ message }}</div>
             <label>Tên tài khoản</label>
             <input
               placeholder="Tên tài khoản"
@@ -33,14 +27,11 @@
               v-model="password"
               type="password"
               class="form-input p-2"
+              v-on:keyup.enter="handleSubmit"
             />
           </div>
           <div class="w-100">
-            <b-button
-              class="px-4 w-100"
-              type="submit"
-              v-on:keyup.enter="handleSubmit"
-              @click="handleSubmit"
+            <b-button class="px-4 w-100" type="submit" @click="handleSubmit"
               >Đăng nhập</b-button
             >
           </div>
@@ -61,6 +52,7 @@ export default {
       loginImg,
       name: "",
       password: "",
+      message: "",
     };
   },
 
@@ -81,6 +73,7 @@ export default {
             localStorage.setItem("account_id", data.data.account_id);
             localStorage.setItem("type", data.data.type);
             this.$router.push("/");
+            location.reload();
           } else {
             this.message = data.message;
             setTimeout(() => {
@@ -106,6 +99,9 @@ export default {
     img {
       max-width: 222px !important;
     }
+  }
+  .error {
+    color: red;
   }
   label {
     font-size: 16px;
