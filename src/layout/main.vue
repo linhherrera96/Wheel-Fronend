@@ -42,4 +42,14 @@ export default {};
     transform: scaleX(-1);
   }
 }
+@media only screen and (max-width: 767px) {
+  .layoutMain {
+    &:before {
+      display: none;
+    }
+    &:after {
+      display: none;
+    }
+  }
+}
 </style>

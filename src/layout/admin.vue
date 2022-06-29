@@ -9,6 +9,7 @@ export default {
   methods: {
     logout() {
       this.$router.push("/admin/login");
+      location.reload();
     },
   },
 };
