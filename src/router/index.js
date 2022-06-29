@@ -3,6 +3,7 @@ import VueRouter from "vue-router";
 import role from "../utils/role.js";
 import home from "../views";
 import login from "../views/login.vue";
+import adminLogin from "../views/admin/login.vue";
 import page404 from "../views/pages/404.vue";
 
 Vue.use(VueRouter);
@@ -23,6 +24,12 @@ const routes = [
     name: "page404",
     component: page404,
   },
+  {
+    path: "/admin/login",
+    name: "adminLogin",
+    component: adminLogin,
+  },
+
 ];
 
 const router = new VueRouter({
