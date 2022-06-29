@@ -4,6 +4,7 @@ import role from "../utils/role.js";
 import home from "../views";
 import login from "../views/login.vue";
 import dashboard from "../views/dashboard.vue";
+import adminLogin from "../views/admin/login.vue";
 import page404 from "../views/pages/404.vue";
 
 Vue.use(VueRouter);
@@ -25,10 +26,16 @@ const routes = [
     component: dashboard,
   },
   {
+    path: "/admin/login",
+    name: "adminLogin",
+    component: adminLogin,
+  },
+  {
     path: "/pages/404",
     name: "page404",
     component: page404,
   },
+
 ];
 
 const router = new VueRouter({

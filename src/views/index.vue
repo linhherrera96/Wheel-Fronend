@@ -1,28 +1,4 @@
 <template>
-  <!-- <div class="wheel-wrapper">
-    <div class="wheel-pointer" @click="onClickRotate">Quay</div>
-    <div class="wheel-bg" :style="`transform: rotate(${wheelDeg}deg)`">
-      <div class="prize-list">
-        <div
-          class="prize-item-wrapper"
-          v-for="(item, index) in prizeList"
-          :key="index"
-        >
-          <div
-            class="prize-item"
-            :style="`transform: rotate(${(360 / prizeList.length) * index}deg)`"
-          >
-            <div class="prize-name">
-              {{ item.name }}
-            </div>
-            <div class="prize-icon">
-              <img :src="item.icon" style="width: 50px" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div> -->
   <div class="w-100">
     <div class="wrapper clearfix">
       <div class="wheel-title-wr text-center">
@@ -30,8 +6,12 @@
       </div>
       <div class="wheel-spin-wr">
         <div class="wheel-spin">
-          <div id="wheel-spin" class="wheel-spin-inner">
-            <div class="canvas-bg" style="transform: rotate(360deg)">
+          <div
+            id="wheel-spin"
+            class="wheel-spin-inner wheel-bg"
+            :style="`transform: rotate(${wheelDeg}deg); transition-duration: ${duration}s;`"
+          >
+            <div class="canvas-bg">
               <div
                 class="canvas"
                 style="
@@ -46,13 +26,34 @@
               ></div>
             </div>
           </div>
-          <div class="wheel-pointer" @click="onClickRotate">Quay</div>
+          <div class="wheel-pointer" v-if="!isRotate" @click="checkRotate">
+            Quay
+          </div>
+          <div class="wheel-pointer" v-else @click="onClickRotate">Quay</div>
         </div>
       </div>
     </div>
     <div
       id="statistics"
-      class="statistics-layout w-100 d-flex justify-content-center align-items-center"
+      class="
+        statistics-layout
+        w-100
+        d-flex
+        justify-content-center
+        align-items-center
+      "
+    >
+      Bạn có {{ totalTurn }} lượt quay
+    </div>
+    <div
+      id="statistics"
+      class="
+        statistics-layout
+        w-100
+        d-flex
+        justify-content-center
+        align-items-center
+      "
     >
       <div
         class="d-flex align-items-center p-3"
@@ -61,7 +62,7 @@
         <div class="w-60">Mã Khách hàng:</div>
         <b-form-input
           v-model="customer_code"
-          style="background: unset; border: unset"
+          style="border: unset; margin-left: 5px"
           class="w-50"
         ></b-form-input>
       </div>
@@ -72,17 +73,29 @@
         <div class="w-60">Sản lượng mua:</div>
         <b-form-input
           v-model="amount"
-          style="background: unset; border: unset"
+          style="border: unset; margin-left: 5px"
           class="w-50"
+          type="number"
+          :max="3"
         ></b-form-input>
       </div>
     </div>
+    <div
+      class="
+        statistics-layout
+        d-flex
+        w-100
+        justify-content-center
+        align-items-center
+      "
+    >
+      <b-button class="w-60" @click="saveCustomer">Lưu</b-button>
+    </div>
   </div>
 </template>
-
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
 // @ is an alias to /src
-import { mapActions, mapGetters } from "vuex";
 import img20k from "../assets/img/20k.jpeg";
 import img50k from "../assets/img/50k.jpeg";
 import img100k from "../assets/img/100k.jpeg";
@@ -90,6 +103,8 @@ import img500k from "../assets/img/500k.jpeg";
 import img30k from "../assets/img/30k.png";
 import imgIP13 from "../assets/img/ip13.png";
 import { Api } from "../utils/http-common";
+import Swal from "sweetalert2/dist/sweetalert2.js";
+import "sweetalert2/src/sweetalert2.scss";
 
 export default {
   name: "Home",
@@ -100,13 +115,12 @@ export default {
       title: "Home",
     };
   },
-  // components: {
-  //   Wheel,
-  // },
   data() {
     return {
       amount: 0,
       customer_code: "",
+      isRotate: false,
+      duration: 2,
       gift: 1,
       logo: {
         width: 100,
@@ -201,6 +215,7 @@ export default {
       ],
       giftName: "",
       rangeBefore: 0,
+      totalTurn: 0,
     };
   },
   computed: {
@@ -209,40 +224,115 @@ export default {
     },
   },
   methods: {
+    saveCustomer() {
+      if (this.customer_code === "") {
+        Swal.fire({
+          title: "Lỗi!",
+          text: "Vui lòng nhập Mã Khách Hàng",
+          icon: "warning",
+        });
+        return;
+      }
+
+      if (this.amount < 3) {
+        Swal.fire({
+          title: "Lỗi!",
+          text: "Sản lượng thấp nhất là 3 thùng",
+          icon: "warning",
+        });
+        return;
+      }
+
+      if (this.amount % 3 !== 0) {
+        Swal.fire({
+          title: "Lỗi!",
+          text: "Sản lượng phải chia hết cho 3",
+          icon: "warning",
+        });
+        return;
+      }
+
+      Swal.fire({
+        title: "Thành công!",
+        text: "Lưu thành công !\n Quay ngay",
+        icon: "success",
+      }).then((success) => {
+        this.isRotate = true;
+        if (success) {
+          this.totalTurn = this.amount / 3;
+        }
+      });
+    },
+
+    checkRotate() {
+      if (this.customer_code === "") {
+        Swal.fire({
+          title: "Lỗi!",
+          text: "Vui lòng nhập Mã Khách Hàng",
+          icon: "warning",
+        });
+        return;
+      }
+
+      if (this.amount < 3) {
+        Swal.fire({
+          title: "Lỗi!",
+          text: "Sản lượng thấp nhất là 3 thùng",
+          icon: "warning",
+        });
+        return;
+      }
+
+      if (this.amount % 3 !== 0) {
+        Swal.fire({
+          title: "Lỗi!",
+          text: "Sản lượng phải chia hết cho 3",
+          icon: "warning",
+        });
+        return;
+      }
+    },
+
     async onClickRotate() {
-      const a = document.getElementsByClassName("wheel-bg")[0];
-      a.classList.remove("set-wheel-bg");
+      this.duration = 2;
       if (this.rolling) {
         return;
       }
-      // const result = Math.floor(Math.random() * this.prizeList.length);
-      // this.roll(result);
-
+      let data = {
+        customer_id: this.customer_code,
+      };
       await Api.requestServer
-        .get("/rewards/random")
+        .post("/rewards/random", data)
         .then((response) => {
-          const { data } = response;
+          let { data } = response;
           if (data.success) {
             const prize = parseInt(data.data.prize);
             const range = parseInt(data.data.range);
             this.roll(prize, range);
           } else {
-            this.message = data.message;
             setTimeout(() => {
-              this.message = "";
-            }, 3000);
+              Swal.fire({
+                title: "Thông báo",
+                text: data.message,
+                icon: "warning",
+              });
+            }, 1000);
           }
         })
         .catch((error) => {
           console.log(error);
         });
     },
+
     roll(prize, range) {
       this.rolling = true;
       const { wheelDeg, prizeList } = this;
 
-      this.wheelDeg =
-        wheelDeg - (wheelDeg % 360) + 6 * 360 + (360 - 360 / range);
+      this.wheelDeg = wheelDeg - (1800 + range);
+      this.totalTurn = this.totalTurn - 1;
+      if (this.totalTurn <= 0) {
+        this.totalTurn = 0;
+      }
       for (let i = 0; i < this.prizeListOrigin.length; i++) {
         if (prize === this.prizeListOrigin[i].value) {
           this.giftName = this.prizeListOrigin[i].name;
@@ -250,11 +340,18 @@ export default {
       }
       setTimeout(() => {
         this.rolling = false;
-        alert("Chúc mừng bạn đã trúng:" + this.giftName + "VNĐ");
-        const a = document.getElementsByClassName("wheel-bg")[0];
-        a.classList.add("set-wheel-bg");
+        Swal.fire({
+          title: "Sweet!",
+          text: "Chúc mừng bạn đã trúng: " + this.giftName + "VNĐ",
+          imageUrl:
+            "https://cdn2.iconfinder.com/data/icons/emotion-color-line/48/emotion_pixel_perfect_color_line_icons_17-funny-1024.png",
+          imageHeight: 200,
+          imageAlt: "Custom image",
+        });
+
         this.wheelDeg = 0;
-      }, 4500);
+        this.duration = 0;
+      }, 3000);
     },
   },
   watch: {
@@ -394,7 +491,7 @@ export default {
 .statistics-layout {
   position: relative;
   color: white;
-  padding-bottom: 100px;
+  padding-bottom: 20px;
   &:before {
     background: transparent url("../assets/img/sta-left.png") no-repeat scroll 0
       0;
@@ -421,6 +518,7 @@ export default {
     transform: scaleX(-1);
   }
 }
+
 .sta {
   border: 3px solid #10bed9;
   border-radius: 20px;
@@ -457,7 +555,6 @@ export default {
 }
 
 .wheel-pointer {
-  cursor: pointer;
   position: absolute;
   left: 50%;
   top: 50%;
@@ -493,7 +590,7 @@ export default {
 }
 
 .set-wheel-bg {
-  transition: transform 0s ease-in-out;
+  transition-duration: 0s;
 }
 
 .prize-list {
@@ -523,5 +620,15 @@ export default {
 
   .prize-icon {
   }
+}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
 }
 </style>
