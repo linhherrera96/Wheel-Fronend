@@ -236,8 +236,8 @@ export default {
     const token = localStorage.getItem("token_user");
     if (token) {
     } else {
-      // this.$router.push("/login");
-      // location.reload();
+      this.$router.push("/login");
+      location.reload();
     }
   },
   computed: {
