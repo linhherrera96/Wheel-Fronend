@@ -554,6 +554,7 @@ export default {
 .statistics-layout {
   position: relative;
   color: white;
+  z-index: 1001;
   padding-bottom: 20px;
   &:before {
     background: transparent url("../assets/img/sta-left.png") no-repeat scroll 0
