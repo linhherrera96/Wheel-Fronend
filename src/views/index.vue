@@ -73,7 +73,8 @@
     <div
       class="statistics-layout d-flex w-100 justify-content-center align-items-center"
     >
-      <b-button class="w-60" @click="saveCustomer">Lưu</b-button>
+      <b-button class="w-60 mx-3" @click="saveCustomer">Cài đặt lại</b-button>
+      <b-button class="w-60" @click="saveCustomer">Lưu thông tin</b-button>
       <b-button class="w-60 mx-3" @click="logout()">Đăng xuất</b-button>
     </div>
   </div>
@@ -219,6 +220,7 @@ export default {
   methods: {
     logout() {
       this.$router.push("/login");
+      localStorage.removeItem("token_user")
       location.reload();
     },
 
@@ -289,6 +291,15 @@ export default {
         });
         return;
       }
+
+      if(!this.isRotate) {
+        Swal.fire({
+          title: "Lỗi!",
+          text: "Bạn không có lượt quay nào",
+          icon: "warning",
+        });
+        return;
+      } 
     },
 
     async onClickRotate() {
@@ -329,7 +340,9 @@ export default {
       this.wheelDeg = wheelDeg - (1800 + range);
       this.totalTurn = this.totalTurn - 1;
       if (this.totalTurn <= 0) {
+        this.isRotate = false
         this.totalTurn = 0;
+
       }
       for (let i = 0; i < this.prizeListOrigin.length; i++) {
         if (prize === this.prizeListOrigin[i].value) {
