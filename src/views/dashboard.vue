@@ -75,7 +75,8 @@
             {{ data.item.rewards[5].reward_count }}
           </template>
         </b-table>
-        <a v-on:click="exportCSVEvent()" class="btn-print">Tải File</a>
+        <b-button variant="success" v-if="this.dataTable.length > 0" v-on:click="exportCSVEvent()">Xuất file</b-button>
+        <b-button variant="success" v-else :disabled="true">Xuất file</b-button>
       </div>
     </div>
   </div>
@@ -85,7 +86,6 @@
 import { tableFields } from "@/utils/table-fields";
 import { Message } from "@/utils/message";
 import { mapActions, mapGetters } from "vuex";
-
 export default {
   name: "dashboard",
   layout: "admin",
@@ -123,7 +123,7 @@ export default {
 
     logout() {
       this.$router.push("/admin/login");
-      localStorage.clear();
+      localStorage.removeItem("token_admin");
       location.reload();
     },
 

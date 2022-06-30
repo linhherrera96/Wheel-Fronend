@@ -70,8 +70,6 @@ export default {
           const { data } = response;
           if (data.success) {
             localStorage.setItem("token_user", data.data.access_token);
-            localStorage.setItem("account_id", data.data.account_id);
-            localStorage.setItem("type", data.data.type);
             this.$router.push("/");
             location.reload();
           } else {

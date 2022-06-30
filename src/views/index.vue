@@ -13,7 +13,7 @@
           >
             <div class="canvas-bg">
               <img
-                src="../assets/img/wheel1.jpg"
+                src="../assets/img/wheel.jpg"
                 alt=""
                 class="canvas"
                 style="
@@ -37,13 +37,25 @@
     </div>
     <div
       id="statistics"
-      class="statistics-layout w-100 d-flex justify-content-center align-items-center"
+      class="
+        statistics-layout
+        w-100
+        d-flex
+        justify-content-center
+        align-items-center
+      "
     >
       Bạn có {{ totalTurn }} lượt quay
     </div>
     <div
       id="statistics"
-      class="statistics-layout w-100 d-flex justify-content-center align-items-center"
+      class="
+        statistics-layout
+        w-100
+        d-flex
+        justify-content-center
+        align-items-center
+      "
     >
       <b-container>
         <b-row>
@@ -79,9 +91,16 @@
       </b-container>
     </div>
     <div
-      class="statistics-layout d-flex w-100 justify-content-center align-items-center"
+      class="
+        statistics-layout
+        d-flex
+        w-100
+        justify-content-center
+        align-items-center
+      "
     >
-      <b-button class="w-60" @click="saveCustomer">Lưu</b-button>
+      <b-button class="w-60 mx-3" @click="resetInfo">Cài đặt lại</b-button>
+      <b-button class="w-60" @click="saveCustomer">Lưu thông tin</b-button>
       <b-button class="w-60 mx-3" @click="logout()">Đăng xuất</b-button>
     </div>
   </div>
@@ -176,33 +195,35 @@ export default {
       imgIP13,
       prizeListOrigin: [
         {
-          icon: img20k,
-          value: 20,
+          value: 1,
           name: "20.000",
         },
         {
-          icon: img30k,
-          value: 30,
+          value: 2,
+          name: "3 LY MÌ",
+        },
+        {
+          value: 3,
           name: "30.000",
         },
         {
-          icon: img50k,
-          value: 50,
+          value: 4,
+          name: "2 CHAI MẮM ÔT",
+        },
+        {
+          value: 5,
           name: "50.000",
         },
         {
-          icon: img100k,
-          value: 100,
+          value: 6,
           name: "100.000",
         },
         {
-          icon: img500k,
-          value: 500,
+          value: 7,
           name: "500.000",
         },
         {
-          icon: imgIP13,
-          value: 0,
+          value: 8,
           name: "Iphone 13",
         },
       ],
@@ -225,6 +246,25 @@ export default {
     },
   },
   methods: {
+    playSound(sound) {
+      if (sound) {
+        var audio = new Audio(sound);
+        audio.play();
+      }
+    },
+
+    onlyNumber($event) {
+      let keyCode = $event.keyCode ? $event.keyCode : $event.which;
+      if (keyCode < 48 || keyCode > 57) {
+        $event.preventDefault();
+      }
+    },
+
+    resetInfo() {
+      this.customer_code = "";
+      this.amount = 0;
+    },
+
     logout() {
       this.$router.push("/login");
       localStorage.removeItem("account_id");
@@ -269,6 +309,8 @@ export default {
         this.isRotate = true;
         if (success) {
           this.totalTurn = this.amount / 3;
+          const sound = require('../assets/nhacxoso.mp3')
+          this.playSound(sound)
         }
       });
     },
@@ -300,9 +342,19 @@ export default {
         });
         return;
       }
+
+      if (!this.isRotate) {
+        Swal.fire({
+          title: "Lỗi!",
+          text: "Bạn không có lượt quay nào",
+          icon: "warning",
+        });
+        return;
+      }
     },
 
     async onClickRotate() {
+      this.playSound();
       this.duration = 2;
       if (this.rolling) {
         return;
@@ -315,9 +367,9 @@ export default {
         .then((response) => {
           let { data } = response;
           if (data.success) {
-            const prize = parseInt(data.data.prize);
+            const id = parseInt(data.data.id);
             const range = parseInt(data.data.range);
-            this.roll(prize, range);
+            this.roll(id, range);
           } else {
             setTimeout(() => {
               Swal.fire({
@@ -333,25 +385,27 @@ export default {
         });
     },
 
-    roll(prize, range) {
+    roll(id, range) {
       this.rolling = true;
       const { wheelDeg, prizeList } = this;
 
       this.wheelDeg = wheelDeg - (1800 + range);
       this.totalTurn = this.totalTurn - 1;
       if (this.totalTurn <= 0) {
+        this.isRotate = false;
         this.totalTurn = 0;
       }
       for (let i = 0; i < this.prizeListOrigin.length; i++) {
-        if (prize === this.prizeListOrigin[i].value) {
+        if (id === this.prizeListOrigin[i].value) {
           this.giftName = this.prizeListOrigin[i].name;
+          this.value = this.prizeListOrigin[i].value
         }
       }
       setTimeout(() => {
         this.rolling = false;
         Swal.fire({
           title: "Sweet!",
-          text: "Chúc mừng bạn đã trúng: " + this.giftName + "VNĐ",
+          text: "Chúc mừng bạn đã trúng: " + this.giftName + (this.value === 2 || this.value === 4 ? "" : "VNĐ"),
           imageUrl:
             "https://cdn2.iconfinder.com/data/icons/emotion-color-line/48/emotion_pixel_perfect_color_line_icons_17-funny-1024.png",
           imageHeight: 200,
@@ -572,13 +626,13 @@ export default {
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  color: #4a4a4a;
-  background-color: #e8de12;
+  color: #ff0000;
+  background-color: #ecd211;
   line-height: 80px;
   text-align: center;
   font-size: 20px;
-  text-shadow: 0 -1px 1px rgb(0 0 0 / 60%);
-  box-shadow: 0 3px 5px rgb(0 0 0 / 60%);
+  text-shadow: 0 -1px 1px rgb(0 0 0 / 30%);
+  box-shadow: 0 3px 5px rgb(0 0 0 / 30%);
   text-decoration: none;
   z-index: 9999;
   cursor: pointer;
@@ -595,7 +649,7 @@ export default {
     border-width: 30px;
     border-style: solid;
     border-color: transparent;
-    border-bottom-color: #e8de12;
+    border-bottom-color: #ecd211;
   }
 }
 

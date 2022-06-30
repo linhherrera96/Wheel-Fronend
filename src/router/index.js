@@ -14,6 +14,9 @@ const routes = [
     path: "/",
     name: "home",
     component: home,
+    meta: {
+      requiresAuth: true,
+    }
   },
   {
     path: "/login",
@@ -24,6 +27,9 @@ const routes = [
     path: "/dashboard",
     name: "dashboard",
     component: dashboard,
+    meta: {
+      requiresAuth: true,
+    }
   },
   {
     path: "/admin/login",
