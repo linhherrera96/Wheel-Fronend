@@ -13,7 +13,7 @@
           >
             <div class="canvas-bg">
               <img
-                src="../assets/img/wheel.png"
+                src="../assets/img/wheel.jpg"
                 alt=""
                 class="canvas"
                 style="
@@ -37,13 +37,25 @@
     </div>
     <div
       id="statistics"
-      class="statistics-layout w-100 d-flex justify-content-center align-items-center"
+      class="
+        statistics-layout
+        w-100
+        d-flex
+        justify-content-center
+        align-items-center
+      "
     >
       Bạn có {{ totalTurn }} lượt quay
     </div>
     <div
       id="statistics"
-      class="statistics-layout w-100 d-flex justify-content-center align-items-center"
+      class="
+        statistics-layout
+        w-100
+        d-flex
+        justify-content-center
+        align-items-center
+      "
     >
       <div
         class="d-flex align-items-center p-3"
@@ -71,11 +83,25 @@
       </div>
     </div>
     <div
-      class="statistics-layout d-flex w-100 justify-content-center align-items-center"
+      class="
+        statistics-layout
+        d-flex
+        w-100
+        justify-content-center
+        align-items-center
+      "
     >
       <b-button class="w-60 mx-3" @click="resetInfo">Cài đặt lại</b-button>
       <b-button class="w-60" @click="saveCustomer">Lưu thông tin</b-button>
       <b-button class="w-60 mx-3" @click="logout()">Đăng xuất</b-button>
+      <!-- <b-button class="btn btn-primary btn-sm audioStart" @click.prevent="playSound('http://soundbible.com/mp3/Air Plane Ding-SoundBible.com-496729130.mp3')"><span class="fa fa-play-circle-o"></span></b-button> -->
+      <audio
+        src="http://soundbible.com/mp3/Air Plane Ding-SoundBible.com-496729130.mp3"
+        autoplay
+      ></audio>
+      <audio autoplay>
+        <source src="http://soundbible.com/mp3/Air Plane Ding-SoundBible.com-496729130.mp3" type="audio/ogg" />
+      </audio>
     </div>
   </div>
 </template>
@@ -211,6 +237,10 @@ export default {
       this.$router.push("/login");
       location.reload();
     }
+
+    var spanCompanies = document.getElementsByClassName("audioStart");
+    console.log(spanCompanies);
+    spanCompanies.onclick = function () {};
   },
   computed: {
     prizeList() {
@@ -218,6 +248,12 @@ export default {
     },
   },
   methods: {
+    playSound(sound) {
+      if (sound) {
+        var audio = new Audio(sound);
+        audio.play();
+      }
+    },
 
     onlyNumber($event) {
       let keyCode = $event.keyCode ? $event.keyCode : $event.which;
@@ -233,7 +269,7 @@ export default {
 
     logout() {
       this.$router.push("/login");
-      localStorage.removeItem("token_user")
+      localStorage.removeItem("token_user");
       location.reload();
     },
 
@@ -305,17 +341,18 @@ export default {
         return;
       }
 
-      if(!this.isRotate) {
+      if (!this.isRotate) {
         Swal.fire({
           title: "Lỗi!",
           text: "Bạn không có lượt quay nào",
           icon: "warning",
         });
         return;
-      } 
+      }
     },
 
     async onClickRotate() {
+      this.playSound();
       this.duration = 2;
       if (this.rolling) {
         return;
@@ -353,9 +390,8 @@ export default {
       this.wheelDeg = wheelDeg - (1800 + range);
       this.totalTurn = this.totalTurn - 1;
       if (this.totalTurn <= 0) {
-        this.isRotate = false
+        this.isRotate = false;
         this.totalTurn = 0;
-
       }
       for (let i = 0; i < this.prizeListOrigin.length; i++) {
         if (prize === this.prizeListOrigin[i].value) {
@@ -587,13 +623,13 @@ export default {
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  color: #f4e9cc;
-  background-color: #e44025;
+  color: #ff0000;
+  background-color: #ecd211;
   line-height: 80px;
   text-align: center;
   font-size: 20px;
-  text-shadow: 0 -1px 1px rgb(0 0 0 / 60%);
-  box-shadow: 0 3px 5px rgb(0 0 0 / 60%);
+  text-shadow: 0 -1px 1px rgb(0 0 0 / 30%);
+  box-shadow: 0 3px 5px rgb(0 0 0 / 30%);
   text-decoration: none;
   z-index: 9999;
   cursor: pointer;
@@ -610,7 +646,7 @@ export default {
     border-width: 30px;
     border-style: solid;
     border-color: transparent;
-    border-bottom-color: #e44025;
+    border-bottom-color: #ecd211;
   }
 }
 

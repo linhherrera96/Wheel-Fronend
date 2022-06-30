@@ -12,7 +12,7 @@ export default {};
 .layoutMain {
   position: relative;
   min-height: 100vh;
-  background: #220351 none repeat scroll 0 0;
+  background: #7a0122 none repeat scroll 0 0;
   // background: transparent url("../assets/img/bg.png") repeat-x scroll 0 0;
   background-repeat: no-repeat;
   background-size: contain;
