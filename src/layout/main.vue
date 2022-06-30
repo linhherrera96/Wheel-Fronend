@@ -54,7 +54,7 @@ export default {};
   .mitom {
     position: absolute;
     bottom: 188px;
-    right: 50%;
+    right: 51%;
     // transform: translateX(-50%);
     z-index: 100;
     // transform: rotate(350deg);
