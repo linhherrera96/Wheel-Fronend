@@ -178,7 +178,7 @@ export default {
         const data = encodeURI(csvContent);
         const link = document.createElement("a");
         link.setAttribute("href", data);
-        link.setAttribute("download", "vongquaycungdinh" + timestamp + ".xlsx");
+        link.setAttribute("download", "vongquaycungdinh" + timestamp + ".csv");
         link.click();
       }
     },
@@ -204,6 +204,8 @@ export default {
     },
 
     reset() {
+      this.id = "";
+      this.distributor = "";
       this.getListHistoryAll();
     },
   },
