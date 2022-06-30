@@ -26,14 +26,11 @@
               v-model="password"
               type="password"
               class="form-input p-2"
+              v-on:keyup.enter="handleSubmit"
             />
           </div>
           <div class="w-100">
-            <b-button
-              class="px-4 w-100"
-              type="submit"
-              v-on:keyup.enter="handleSubmit"
-              @click="handleSubmit"
+            <b-button class="px-4 w-100" type="submit" @click="handleSubmit"
               >Đăng nhập</b-button
             >
           </div>

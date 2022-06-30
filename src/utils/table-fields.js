@@ -2,7 +2,7 @@ export const tableFields = {
   LIST_USER_ADMIN: [
     {
       key: "id",
-      label: "ID",
+      label: "STT",
       thStyle: "min-width:100px",
     },
     {
@@ -18,24 +18,13 @@ export const tableFields = {
   ],
   LIST_REWARD: [
     {
-      key: "id",
-      label: "ID",
-      thStyle: "min-width:100px",
-    },
-    {
-      key: "user_id",
-      label: "ID Người dùng",
-      thStyle: "min-width:150px",
-    },
-
-    {
       key: "user",
-      label: "Tên Người dùng",
-      thStyle: "min-width:150px",
+      label: "Tên Nhà Phân Phối",
+      thStyle: "min-width:250px",
     },
     {
       key: "customer_id",
-      label: "ID Khách hàng",
+      label: "Mã Khách hàng",
       thStyle: "min-width:150px",
     },
     {
@@ -44,8 +33,13 @@ export const tableFields = {
       thStyle: "min-width:150px",
     },
     {
+      key: "turn_number",
+      label: "Số lượt quay",
+      thStyle: "min-width:150px",
+    },
+    {
       key: "purchase_quantity",
-      label: "Số lượng quay",
+      label: "Sản lượng mua",
       thStyle: "min-width:150px",
     },
     {
@@ -57,6 +51,16 @@ export const tableFields = {
       key: "30k",
       label: "Thẻ 30k",
       thStyle: "min-width:150px",
+    },
+    {
+      key: "mitom",
+      label: "3 LY MÌ",
+      thStyle: "min-width:150px",
+    },
+    {
+      key: "nuocmam",
+      label: "2 CHAI MẮM ÔNG TÂY",
+      thStyle: "min-width:250px",
     },
     {
       key: "50k",

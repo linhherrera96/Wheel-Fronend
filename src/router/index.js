@@ -88,17 +88,17 @@ const router = new VueRouter({
 //     next("/pages/404");
 //   }
 // });
-// //set head
-// router.afterEach((to, from) => {
-//   let component = to.matched[0].components.default;
-//   Vue.nextTick(() => {
-//     let head = "";
-//     if (component.head) {
-//       head = component.head();
-//     }
-//     document.title = head.title || "Lucky Draw";
-//     document.meta = head.meta;
-//   });
-// });
+//set head
+router.afterEach((to, from) => {
+  let component = to.matched[0].components.default;
+  Vue.nextTick(() => {
+    let head = "";
+    if (component.head) {
+      head = component.head();
+    }
+    document.title = head.title || "Lucky Draw";
+    document.meta = head.meta;
+  });
+});
 
 export default router;
