@@ -45,30 +45,38 @@
       id="statistics"
       class="statistics-layout w-100 d-flex justify-content-center align-items-center"
     >
-      <div
-        class="d-flex align-items-center p-3"
-        style="border: 3px solid #10bed9; width: 300px"
-      >
-        <div class="w-60">Mã Khách hàng:</div>
-        <b-form-input
-          v-model="customer_code"
-          style="border: unset; margin-left: 5px"
-          class="w-50"
-        ></b-form-input>
-      </div>
-      <div
-        class="d-flex align-items-center p-3"
-        style="border: 3px solid #10bed9; width: 300px"
-      >
-        <div class="w-60">Sản lượng mua:</div>
-        <b-form-input
-          v-model="amount"
-          style="border: unset; margin-left: 5px"
-          class="w-50"
-          type="number"
-          :max="3"
-        ></b-form-input>
-      </div>
+      <b-container>
+        <b-row>
+          <b-col cols="12" md="6">
+            <div
+              class="d-flex align-items-center p-3"
+              style="border: 3px solid #10bed9"
+            >
+              <div class="w-50">Mã Khách hàng:</div>
+              <b-form-input
+                v-model="customer_code"
+                style="border: unset; margin-left: 5px"
+                class="w-50"
+              ></b-form-input>
+            </div>
+          </b-col>
+          <b-col cols="12" md="6">
+            <div
+              class="d-flex align-items-center p-3"
+              style="border: 3px solid #10bed9"
+            >
+              <div class="w-50">Sản lượng mua:</div>
+              <b-form-input
+                v-model="amount"
+                style="border: unset; margin-left: 5px"
+                class="w-50"
+                type="number"
+                :max="3"
+              ></b-form-input>
+            </div>
+          </b-col>
+        </b-row>
+      </b-container>
     </div>
     <div
       class="statistics-layout d-flex w-100 justify-content-center align-items-center"
@@ -207,8 +215,8 @@ export default {
     const token = localStorage.getItem("token_user");
     if (token) {
     } else {
-      this.$router.push("/login");
-      location.reload();
+      // this.$router.push("/login");
+      // location.reload();
     }
   },
   computed: {
@@ -219,6 +227,9 @@ export default {
   methods: {
     logout() {
       this.$router.push("/login");
+      localStorage.removeItem("account_id");
+      localStorage.removeItem("type");
+      localStorage.removeItem("token_user");
       location.reload();
     },
 

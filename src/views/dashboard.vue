@@ -9,6 +9,34 @@
     </div>
     <div class="layoutAdmin-main d-flex justify-content-center">
       <div class="layoutAdmin-main-content">
+        <b-container class="my-2" fluid>
+          <b-row class="align-items-center">
+            <b-col cols="12" md="4">
+              <b-form-group label="Tìm kiếm theo Mã Khách hàng:">
+                <b-form-input
+                  v-model="id"
+                  placeholder="Mã Khách hàng"
+                ></b-form-input>
+              </b-form-group>
+            </b-col>
+            <b-col cols="12" md="4">
+              <b-form-group label="Tìm kiếm theo Nhà Phân phối:">
+                <b-form-input
+                  v-model="distributor"
+                  placeholder="Nhà Phân phối"
+                ></b-form-input>
+              </b-form-group>
+            </b-col>
+            <b-col cols="12" md="2">
+              <b-button class="w-100 my-2" v-on:click="searchHistory()"
+                >Tìm kiếm</b-button
+              >
+            </b-col>
+            <b-col cols="12" md="2">
+              <b-button v-on:click="reset()" class="w-100 my-2">Reset</b-button>
+            </b-col>
+          </b-row>
+        </b-container>
         <b-table
           v-bind:items="dataTable"
           v-bind:fields="fields"
@@ -47,7 +75,7 @@
             {{ data.item.rewards[5].reward_count }}
           </template>
         </b-table>
-        <a v-on:click="exportCSVEvent()" class="btn-print">In CSV</a>
+        <a v-on:click="exportCSVEvent()" class="btn-print">Tải File</a>
       </div>
     </div>
   </div>
@@ -68,6 +96,8 @@ export default {
       dataTable: [],
       listCSV: [],
       headers: [],
+      distributor: "",
+      id: "",
     };
   },
   created() {
@@ -77,7 +107,7 @@ export default {
       this.$router.push("/admin/login");
       location.reload();
     }
-    this.getListHistory();
+    this.getListHistoryAll();
   },
   computed: {
     ...mapGetters(["listHistory", "message", "success", "error"]),
@@ -89,6 +119,7 @@ export default {
   },
   methods: {
     ...mapActions({ getListHistory: "getListHistory" }),
+    ...mapActions({ getListHistoryAll: "getListHistoryAll" }),
 
     logout() {
       this.$router.push("/admin/login");
@@ -102,13 +133,21 @@ export default {
         this.headers = [];
         for (var i = 0; i < this.dataTable.length; i++) {
           this.listCSV.push({
-            index: i + 1,
-            user_id: this.dataTable[i].user_id,
-            user: this.dataTable[i].user,
+            user: this.dataTable[i].user.name,
+            // customer_id: this.dataTable[i].customer_id,
+            date_reward: this.dataTable[i].date_reward,
+            turn_number: this.dataTable[i].turn_number,
+            purchase_quantity: this.dataTable[i].purchase_quantity,
+            "20k": this.dataTable[i].rewards[0].reward_count,
+            "30k": this.dataTable[i].rewards[1].reward_count,
+            "50k": this.dataTable[i].rewards[2].reward_count,
+            "100k": this.dataTable[i].rewards[3].reward_count,
+            "500k": this.dataTable[i].rewards[4].reward_count,
+            Iphone_13: this.dataTable[i].rewards[5].reward_count,
           });
         }
         let csvContent = "data:text/csv;charset=utf-8,";
-        for (var j = 1; j < this.fields.length; j++) {
+        for (var j = 0; j < this.fields.length; j++) {
           this.headers.push(this.fields[j]["label"]);
         }
         csvContent += [
@@ -127,6 +166,7 @@ export default {
         link.click();
       }
     },
+
     formatDate(date) {
       var d = new Date(date),
         month = "" + (d.getMonth() + 1),
@@ -137,6 +177,18 @@ export default {
       if (day.length < 2) day = "0" + day;
 
       return [year, month, day].join("");
+    },
+
+    searchHistory() {
+      const dataForm = {
+        customer_id: this.id,
+        distributor: this.distributor,
+      };
+      this.getListHistory(dataForm);
+    },
+
+    reset() {
+      this.getListHistoryAll();
     },
   },
 };
@@ -159,7 +211,7 @@ export default {
   }
   &-main {
     min-height: calc(100vh - 80px);
-    padding-top: 100px;
+    padding-top: 50px;
     &-content {
       width: 80%;
       .table-custom {
