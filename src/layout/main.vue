@@ -1,6 +1,6 @@
 <template>
   <div class="d-flex justify-content-center align-items-center layoutMain">
-    <!-- <div class="mitom">
+    <div class="mitom">
       <img src="../assets/img/pho1.png" alt="" />
     </div>
     <div class="mitom1">
@@ -8,7 +8,7 @@
     </div>
     <div class="mitom2">
       <img src="../assets/img/pho3.png" alt="" />
-    </div> -->
+    </div>
     <slot />
   </div>
 </template>
@@ -52,7 +52,7 @@ export default {};
   }
   .mitom {
     position: absolute;
-    bottom: 200px;
+    bottom: 188px;
     right: 50%;
     // transform: translateX(-50%);
     z-index: 9999999;
@@ -64,7 +64,7 @@ export default {};
   }
   .mitom1 {
     position: absolute;
-    bottom: 200px;
+    bottom: 188px;
     left: 50%;
     // transform: translateX(-50%);
     z-index: 9999999;
@@ -76,14 +76,15 @@ export default {};
   }
   .mitom2 {
     position: absolute;
-    bottom: 200px;
+    bottom: 195px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 9999999;
     // transform: rotate(350deg);
     img {
       width: 200px;
-      height: 200px;
+      height: 180px;
+      transform: scale(1.5);
     }
   }
 }

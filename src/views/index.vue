@@ -515,7 +515,7 @@ export default {
     &:after {
       background: transparent url("../assets/img/wheel-bgb.png") no-repeat
         scroll center 0;
-      bottom: -78px;
+      bottom: -90px;
       height: 148px;
       width: 578px;
       left: 50%;
