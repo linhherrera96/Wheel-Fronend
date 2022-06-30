@@ -50,7 +50,7 @@ export default {};
     right: 0;
     transform: scaleX(-1);
   }
-  
+
   .mitom {
     position: absolute;
     bottom: 188px;
@@ -66,7 +66,7 @@ export default {};
   .mitom1 {
     position: absolute;
     bottom: 188px;
-    left: 50%;
+    left: 51%;
     // transform: translateX(-50%);
     z-index: 100;
     // transform: rotate(350deg);
@@ -94,6 +94,7 @@ export default {};
     }
     .mitom1 {
       bottom: 270px;
+      left: 52%;
     }
     .mitom2 {
       bottom: 270px;
