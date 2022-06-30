@@ -50,12 +50,13 @@ export default {};
     right: 0;
     transform: scaleX(-1);
   }
+  
   .mitom {
     position: absolute;
     bottom: 188px;
     right: 50%;
     // transform: translateX(-50%);
-    z-index: 9999999;
+    z-index: 100;
     // transform: rotate(350deg);
     img {
       width: 200px;
@@ -67,7 +68,7 @@ export default {};
     bottom: 188px;
     left: 50%;
     // transform: translateX(-50%);
-    z-index: 9999999;
+    z-index: 100;
     // transform: rotate(350deg);
     img {
       width: 200px;
@@ -79,12 +80,23 @@ export default {};
     bottom: 195px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 9999999;
+    z-index: 100;
     // transform: rotate(350deg);
     img {
       width: 200px;
       height: 180px;
       transform: scale(1.5);
+    }
+  }
+  @media only screen and (max-width: 479px) {
+    .mitom {
+      bottom: 270px;
+    }
+    .mitom1 {
+      bottom: 270px;
+    }
+    .mitom2 {
+      bottom: 270px;
     }
   }
 }
