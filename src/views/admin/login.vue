@@ -12,6 +12,7 @@
             <h4>Đăng nhập Admin</h4>
           </div>
           <div class="w-100 d-flex flex-column my-3">
+            {{ message }}
             <label>Tên tài khoản</label>
             <input
               placeholder="Tên tài khoản"
@@ -51,6 +52,7 @@ export default {
       // loginImg,
       name: "",
       password: "",
+      message: "",
     };
   },
   created() {
