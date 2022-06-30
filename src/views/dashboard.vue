@@ -12,31 +12,37 @@
         <h2 class="d-flex justify-content-center mb-5">
           Danh sách giải thưởng
         </h2>
-        <b-container class="my-2" fluid>
-          <b-row class="align-items-center">
-            <b-col cols="12" md="4">
-              <b-form-group label="Tìm kiếm theo Mã Khách hàng:">
+        <b-container fluid>
+          <b-row class="align-items-end mb-4">
+            <b-col cols="12" lg="4" class="label-search">
+              <b-form-group
+                label="Tìm kiếm theo Mã Khách hàng:"
+                style="margin-bottom: unset !important"
+              >
                 <b-form-input
                   v-model="id"
                   placeholder="Mã Khách hàng"
                 ></b-form-input>
               </b-form-group>
             </b-col>
-            <b-col cols="12" md="4">
-              <b-form-group label="Tìm kiếm theo Nhà Phân phối:">
+            <b-col cols="12" lg="4">
+              <b-form-group
+                label="Tìm kiếm theo Nhà Phân phối:"
+                style="margin-bottom: unset !important"
+              >
                 <b-form-input
                   v-model="distributor"
                   placeholder="Nhà Phân phối"
                 ></b-form-input>
               </b-form-group>
             </b-col>
-            <b-col cols="12" md="2">
-              <b-button class="w-100 my-2" v-on:click="searchHistory()"
+            <b-col cols="12" lg="2">
+              <b-button class="w-100 btn-search" v-on:click="searchHistory()"
                 >Tìm kiếm</b-button
               >
             </b-col>
-            <b-col cols="12" md="2">
-              <b-button v-on:click="reset()" class="w-100 my-2">Reset</b-button>
+            <b-col cols="12" lg="2">
+              <b-button v-on:click="reset()" class="w-100">Reset</b-button>
             </b-col>
           </b-row>
         </b-container>
@@ -251,6 +257,14 @@ export default {
       text-decoration: none;
       border-radius: 5px;
       margin-top: 20px;
+    }
+  }
+  @media only screen and (max-width: 768px) {
+    .btn-search {
+      margin: 20px 0;
+    }
+    .label-search {
+      margin-bottom: 20px;
     }
   }
 }
