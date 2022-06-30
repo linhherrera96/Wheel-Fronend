@@ -94,14 +94,6 @@
       <b-button class="w-60 mx-3" @click="resetInfo">Cài đặt lại</b-button>
       <b-button class="w-60" @click="saveCustomer">Lưu thông tin</b-button>
       <b-button class="w-60 mx-3" @click="logout()">Đăng xuất</b-button>
-      <!-- <b-button class="btn btn-primary btn-sm audioStart" @click.prevent="playSound('http://soundbible.com/mp3/Air Plane Ding-SoundBible.com-496729130.mp3')"><span class="fa fa-play-circle-o"></span></b-button> -->
-      <audio
-        src="http://soundbible.com/mp3/Air Plane Ding-SoundBible.com-496729130.mp3"
-        autoplay
-      ></audio>
-      <audio autoplay>
-        <source src="http://soundbible.com/mp3/Air Plane Ding-SoundBible.com-496729130.mp3" type="audio/ogg" />
-      </audio>
     </div>
   </div>
 </template>
@@ -195,33 +187,35 @@ export default {
       imgIP13,
       prizeListOrigin: [
         {
-          icon: img20k,
-          value: 20,
+          value: 1,
           name: "20.000",
         },
         {
-          icon: img30k,
-          value: 30,
+          value: 2,
+          name: "3 LY MÌ",
+        },
+        {
+          value: 3,
           name: "30.000",
         },
         {
-          icon: img50k,
-          value: 50,
+          value: 4,
+          name: "2 CHAI MẮM ÔT",
+        },
+        {
+          value: 5,
           name: "50.000",
         },
         {
-          icon: img100k,
-          value: 100,
+          value: 6,
           name: "100.000",
         },
         {
-          icon: img500k,
-          value: 500,
+          value: 7,
           name: "500.000",
         },
         {
-          icon: imgIP13,
-          value: 0,
+          value: 8,
           name: "Iphone 13",
         },
       ],
@@ -237,10 +231,6 @@ export default {
       this.$router.push("/login");
       location.reload();
     }
-
-    var spanCompanies = document.getElementsByClassName("audioStart");
-    console.log(spanCompanies);
-    spanCompanies.onclick = function () {};
   },
   computed: {
     prizeList() {
@@ -309,6 +299,8 @@ export default {
         this.isRotate = true;
         if (success) {
           this.totalTurn = this.amount / 3;
+          const sound = require('../assets/nhacxoso.mp3')
+          this.playSound(sound)
         }
       });
     },
@@ -365,9 +357,9 @@ export default {
         .then((response) => {
           let { data } = response;
           if (data.success) {
-            const prize = parseInt(data.data.prize);
+            const id = parseInt(data.data.id);
             const range = parseInt(data.data.range);
-            this.roll(prize, range);
+            this.roll(id, range);
           } else {
             setTimeout(() => {
               Swal.fire({
@@ -383,7 +375,7 @@ export default {
         });
     },
 
-    roll(prize, range) {
+    roll(id, range) {
       this.rolling = true;
       const { wheelDeg, prizeList } = this;
 
@@ -394,15 +386,16 @@ export default {
         this.totalTurn = 0;
       }
       for (let i = 0; i < this.prizeListOrigin.length; i++) {
-        if (prize === this.prizeListOrigin[i].value) {
+        if (id === this.prizeListOrigin[i].value) {
           this.giftName = this.prizeListOrigin[i].name;
+          this.value = this.prizeListOrigin[i].value
         }
       }
       setTimeout(() => {
         this.rolling = false;
         Swal.fire({
           title: "Sweet!",
-          text: "Chúc mừng bạn đã trúng: " + this.giftName + "VNĐ",
+          text: "Chúc mừng bạn đã trúng: " + this.giftName + (this.value === 2 || this.value === 4 ? "" : "VNĐ"),
           imageUrl:
             "https://cdn2.iconfinder.com/data/icons/emotion-color-line/48/emotion_pixel_perfect_color_line_icons_17-funny-1024.png",
           imageHeight: 200,
