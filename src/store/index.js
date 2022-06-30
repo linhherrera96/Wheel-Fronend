@@ -24,9 +24,24 @@ export default new Vuex.Store({
       commit("set", ["status", data]);
     },
 
-    getListHistory({ commit }) {
+    getListHistoryAll({ commit }) {
       Api.requestServer1
         .get(`admin/reward-histories/list`)
+        .then((response) => {
+          const { data } = response;
+          if (data.success) {
+            commit("set", ["listHistory", data.data]);
+          }
+        })
+        .catch((error) => {});
+    },
+    getListHistory({ commit }, request) {
+      const customer_id = request.customer_id;
+      const distributor = request.distributor;
+      Api.requestServer1
+        .get(
+          `admin/reward-histories/list?customer_id=${customer_id}&distributor=${distributor}`
+        )
         .then((response) => {
           const { data } = response;
           if (data.success) {

@@ -1,5 +1,14 @@
 <template>
   <div class="d-flex justify-content-center align-items-center layoutMain">
+    <!-- <div class="mitom">
+      <img src="../assets/img/pho1.png" alt="" />
+    </div>
+    <div class="mitom1">
+      <img src="../assets/img/pho2.png" alt="" />
+    </div>
+    <div class="mitom2">
+      <img src="../assets/img/pho3.png" alt="" />
+    </div> -->
     <slot />
   </div>
 </template>
@@ -40,6 +49,42 @@ export default {};
     z-index: 0;
     right: 0;
     transform: scaleX(-1);
+  }
+  .mitom {
+    position: absolute;
+    bottom: 200px;
+    right: 50%;
+    // transform: translateX(-50%);
+    z-index: 9999999;
+    // transform: rotate(350deg);
+    img {
+      width: 200px;
+      height: 200px;
+    }
+  }
+  .mitom1 {
+    position: absolute;
+    bottom: 200px;
+    left: 50%;
+    // transform: translateX(-50%);
+    z-index: 9999999;
+    // transform: rotate(350deg);
+    img {
+      width: 200px;
+      height: 200px;
+    }
+  }
+  .mitom2 {
+    position: absolute;
+    bottom: 200px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999999;
+    // transform: rotate(350deg);
+    img {
+      width: 200px;
+      height: 200px;
+    }
   }
 }
 @media only screen and (max-width: 767px) {
