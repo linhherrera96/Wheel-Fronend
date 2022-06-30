@@ -65,15 +65,15 @@
           v-model="amount"
           style="border: unset; margin-left: 5px"
           class="w-50"
-          type="number"
-          :max="3"
+          maxlength="4"
+          @keypress="onlyNumber($event)"
         ></b-form-input>
       </div>
     </div>
     <div
       class="statistics-layout d-flex w-100 justify-content-center align-items-center"
     >
-      <b-button class="w-60 mx-3" @click="saveCustomer">Cài đặt lại</b-button>
+      <b-button class="w-60 mx-3" @click="resetInfo">Cài đặt lại</b-button>
       <b-button class="w-60" @click="saveCustomer">Lưu thông tin</b-button>
       <b-button class="w-60 mx-3" @click="logout()">Đăng xuất</b-button>
     </div>
@@ -218,6 +218,19 @@ export default {
     },
   },
   methods: {
+
+    onlyNumber($event) {
+      let keyCode = $event.keyCode ? $event.keyCode : $event.which;
+      if (keyCode < 48 || keyCode > 57) {
+        $event.preventDefault();
+      }
+    },
+
+    resetInfo() {
+      this.customer_code = "";
+      this.amount = 0;
+    },
+
     logout() {
       this.$router.push("/login");
       localStorage.removeItem("token_user")
