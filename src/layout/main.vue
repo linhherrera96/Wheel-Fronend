@@ -90,15 +90,27 @@ export default {};
   }
   @media only screen and (max-width: 479px) {
     .mitom {
-      bottom: 270px;
-      right: 54%;
+      bottom: 320px;
+      // right: 54%;
+      img {
+        width: 160px;
+        height: 160px;
+      }
     }
     .mitom1 {
-      bottom: 270px;
-      left: 54%;
+      bottom: 320px;
+      left: 50%;
+      img {
+        width: 160px;
+        height: 160px;
+      }
     }
     .mitom2 {
-      bottom: 270px;
+      bottom: 320px;
+      img {
+        width: 160px;
+        height: 160px;
+      }
     }
   }
 }

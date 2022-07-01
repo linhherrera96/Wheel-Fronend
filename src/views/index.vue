@@ -37,25 +37,13 @@
     </div>
     <div
       id="statistics"
-      class="
-        statistics-layout
-        w-100
-        d-flex
-        justify-content-center
-        align-items-center
-      "
+      class="statistics-layout w-100 d-flex justify-content-center align-items-center"
     >
       Bạn có {{ totalTurn }} lượt quay
     </div>
     <div
       id="statistics"
-      class="
-        statistics-layout
-        w-100
-        d-flex
-        justify-content-center
-        align-items-center
-      "
+      class="statistics-layout w-100 d-flex justify-content-center align-items-center"
     >
       <b-container>
         <b-row>
@@ -91,13 +79,7 @@
       </b-container>
     </div>
     <div
-      class="
-        statistics-layout
-        d-flex
-        w-100
-        justify-content-center
-        align-items-center
-      "
+      class="statistics-layout d-flex w-100 justify-content-center align-items-center"
     >
       <b-button class="w-60 mx-3" @click="resetInfo">Cài đặt lại</b-button>
       <b-button class="w-60" @click="saveCustomer">Lưu thông tin</b-button>
@@ -309,8 +291,8 @@ export default {
         this.isRotate = true;
         if (success) {
           this.totalTurn = this.amount / 3;
-          const sound = require('../assets/nhacxoso.mp3')
-          this.playSound(sound)
+          const sound = require("../assets/nhacxoso.mp3");
+          this.playSound(sound);
         }
       });
     },
@@ -398,14 +380,17 @@ export default {
       for (let i = 0; i < this.prizeListOrigin.length; i++) {
         if (id === this.prizeListOrigin[i].value) {
           this.giftName = this.prizeListOrigin[i].name;
-          this.value = this.prizeListOrigin[i].value
+          this.value = this.prizeListOrigin[i].value;
         }
       }
       setTimeout(() => {
         this.rolling = false;
         Swal.fire({
           title: "Sweet!",
-          text: "Chúc mừng bạn đã trúng: " + this.giftName + (this.value === 2 || this.value === 4 ? "" : "VNĐ"),
+          text:
+            "Chúc mừng bạn đã trúng: " +
+            this.giftName +
+            (this.value === 2 || this.value === 4 ? "" : "VNĐ"),
           imageUrl:
             "https://cdn2.iconfinder.com/data/icons/emotion-color-line/48/emotion_pixel_perfect_color_line_icons_17-funny-1024.png",
           imageHeight: 200,
@@ -793,6 +778,11 @@ input[type="number"] {
   .wheel-spin {
     height: 280px !important;
     width: 280px !important;
+  }
+  .wheel-spin {
+    &:after {
+      width: 300px !important;
+    }
   }
 }
 </style>
