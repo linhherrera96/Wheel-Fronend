@@ -91,10 +91,11 @@ export default {};
   @media only screen and (max-width: 479px) {
     .mitom {
       bottom: 270px;
+      right: 54%;
     }
     .mitom1 {
       bottom: 270px;
-      left: 52%;
+      left: 54%;
     }
     .mitom2 {
       bottom: 270px;
