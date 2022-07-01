@@ -95,6 +95,9 @@ export default {};
     .mitom1 {
       bottom: 270px;
       left: 52%;
+      img {
+        width: 180px;
+      }
     }
     .mitom2 {
       bottom: 270px;
