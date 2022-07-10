@@ -14,9 +14,9 @@
         </h2>
         <b-container fluid>
           <b-row class="align-items-end mb-4">
-            <b-col cols="12" lg="4" class="label-search">
+            <b-col cols="12" lg="2" class="label-search">
               <b-form-group
-                label="Tìm kiếm theo Mã Khách hàng:"
+                label="Mã Khách hàng:"
                 style="margin-bottom: unset !important"
               >
                 <b-form-input
@@ -25,14 +25,25 @@
                 ></b-form-input>
               </b-form-group>
             </b-col>
-            <b-col cols="12" lg="4">
+            <b-col cols="12" lg="3">
               <b-form-group
-                label="Tìm kiếm theo Nhà Phân phối:"
+                label="Nhà Phân phối:"
                 style="margin-bottom: unset !important"
               >
                 <b-form-input
                   v-model="distributor"
                   placeholder="Nhà Phân phối"
+                ></b-form-input>
+              </b-form-group>
+            </b-col>
+            <b-col cols="12" lg="3">
+              <b-form-group
+                label="Tên Nhân Viên:"
+                style="margin-bottom: unset !important"
+              >
+                <b-form-input
+                  v-model="user_name"
+                  placeholder="Tên Nhân Viên"
                 ></b-form-input>
               </b-form-group>
             </b-col>
@@ -64,6 +75,12 @@
           </template>
           <template #cell(user)="data">
             {{ data.item.user.name }}
+          </template>
+          <template #cell(first_last_name)="data">
+            {{ data.item.user.first_last_name }}
+          </template>
+          <template #cell(distributor)="data">
+            {{ data.item.user.distributor.name }}
           </template>
           <template #cell(20k)="data">
             {{ data.item.rewards[0].reward_count }}
@@ -118,6 +135,7 @@ export default {
       headers: [],
       distributor: "",
       id: "",
+      user_name:""
     };
   },
   created() {
@@ -154,6 +172,8 @@ export default {
         for (var i = 0; i < this.dataTable.length; i++) {
           this.listCSV.push({
             user: this.dataTable[i].user.name,
+            first_last_name: this.dataTable[i].user.first_last_name,
+            distributor: this.dataTable[i].user.distributor.name,
             customer_id: this.dataTable[i].customer_id,
             date_reward: this.dataTable[i].date_reward,
             turn_number: this.dataTable[i].turn_number,
@@ -205,6 +225,7 @@ export default {
       const dataForm = {
         customer_id: this.id,
         distributor: this.distributor,
+        user_name: this.user_name
       };
       this.getListHistory(dataForm);
     },
@@ -212,6 +233,7 @@ export default {
     reset() {
       this.id = "";
       this.distributor = "";
+      this.user_name = ""
       this.getListHistoryAll();
     },
   },

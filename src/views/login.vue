@@ -9,7 +9,7 @@
       <div class="d-flex justify-content-center align-items-center w-100 h-100">
         <div class="w-75 d-flex flex-column align-items-center">
           <div class="pb-3 d-flex justify-content-center text-center">
-            <h4>Đăng nhập nhà phân phối</h4>
+            <h4>Đăng nhập</h4>
           </div>
           <div class="w-100 d-flex flex-column my-3">
             <div class="error text-center">{{ message }}</div>

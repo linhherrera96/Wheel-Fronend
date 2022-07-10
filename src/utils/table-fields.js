@@ -19,6 +19,16 @@ export const tableFields = {
   LIST_REWARD: [
     {
       key: "user",
+      label: "Mã Nhân Viên",
+      thStyle: "min-width:250px",
+    },
+    {
+      key: "first_last_name",
+      label: "Tên Nhân Viên",
+      thStyle: "min-width:250px",
+    },
+    {
+      key: "distributor",
       label: "Tên Nhà Phân Phối",
       thStyle: "min-width:250px",
     },

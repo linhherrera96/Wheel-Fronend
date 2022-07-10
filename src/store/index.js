@@ -38,9 +38,10 @@ export default new Vuex.Store({
     getListHistory({ commit }, request) {
       const customer_id = request.customer_id;
       const distributor = request.distributor;
+      const user_name = request.user_name;
       Api.requestServer1
         .get(
-          `admin/reward-histories/list?customer_id=${customer_id}&distributor=${distributor}`
+          `admin/reward-histories/list?customer_id=${customer_id}&distributor=${distributor}&user_name=${user_name}`
         )
         .then((response) => {
           const { data } = response;

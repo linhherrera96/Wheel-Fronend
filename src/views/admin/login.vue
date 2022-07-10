@@ -12,7 +12,7 @@
             <h4>Đăng nhập Admin</h4>
           </div>
           <div class="w-100 d-flex flex-column my-3">
-            {{ message }}
+            <div class="error text-center">{{ message }}</div>
             <label>Tên tài khoản</label>
             <input
               placeholder="Tên tài khoản"
@@ -123,6 +123,9 @@ export default {
   }
   input {
     outline: none;
+  }
+  .error {
+    color: red;
   }
 }
 @media screen and (max-width: 992px) {

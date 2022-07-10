@@ -82,7 +82,7 @@
       class="statistics-layout d-flex w-100 justify-content-center align-items-center"
     >
       <b-button class="w-60 mx-3" @click="resetInfo">Cài đặt lại</b-button>
-      <b-button class="w-60" @click="saveCustomer">Lưu thông tin</b-button>
+      <b-button :disabled="checkDisabled" class="w-60" @click="saveCustomer">Lưu thông tin</b-button>
       <b-button class="w-60 mx-3" @click="logout()">Đăng xuất</b-button>
     </div>
   </div>
@@ -115,6 +115,7 @@ export default {
       customer_code: "",
       isRotate: false,
       duration: 2,
+      checkDisabled: false,
       gift: 1,
       logo: {
         width: 100,
@@ -291,6 +292,7 @@ export default {
         this.isRotate = true;
         if (success) {
           this.totalTurn = this.amount / 3;
+          this.checkDisabled = true;
           const sound = require("../assets/nhacxoso.mp3");
           this.playSound(sound);
         }
@@ -336,6 +338,10 @@ export default {
     },
 
     async onClickRotate() {
+      var audio = new Audio("");
+      audio.pause();
+      audio.currentTime = 0;
+      this.checkRotate();
       this.playSound();
       this.duration = 2;
       if (this.rolling) {
@@ -376,6 +382,7 @@ export default {
       if (this.totalTurn <= 0) {
         this.isRotate = false;
         this.totalTurn = 0;
+        this.checkDisabled = false
       }
       for (let i = 0; i < this.prizeListOrigin.length; i++) {
         if (id === this.prizeListOrigin[i].value) {
