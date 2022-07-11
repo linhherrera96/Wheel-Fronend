@@ -116,6 +116,11 @@
         <b-button variant="success" v-else :disabled="true">Xuất file</b-button>
       </div>
     </div>
+    <Pagination
+    :totalpage="totalPage"
+    :currentPage="currentPage"
+    v-on:update-page="updatePage"
+  />
   </div>
 </template>
 
@@ -123,9 +128,14 @@
 import { tableFields } from "@/utils/table-fields";
 import { Message } from "@/utils/message";
 import { mapActions, mapGetters } from "vuex";
+import Pagination from "../components/Pagination.vue";
+
 export default {
   name: "dashboard",
   layout: "admin",
+  components: {
+    Pagination
+  },
   data() {
     return {
       messageTable: Message.DATA_TABLE,
@@ -135,9 +145,13 @@ export default {
       headers: [],
       distributor: "",
       id: "",
-      user_name:""
+      user_name:"",
+      currentPage: 1,
+      totalPage: 1,
+      perPage: 100
     };
   },
+  emits: ["update_page"],
   created() {
     const token = localStorage.getItem("token_admin");
     if (token) {
@@ -153,11 +167,24 @@ export default {
   watch: {
     listHistory() {
       this.dataTable = this.listHistory.data;
+      this.totalPage = this.listHistory.last_page;
     },
   },
   methods: {
     ...mapActions({ getListHistory: "getListHistory" }),
     ...mapActions({ getListHistoryAll: "getListHistoryAll" }),
+
+    updatePage(page) {
+      this.currentPage = page;
+      const dataForm = {
+        customer_id: this.id,
+        distributor: this.distributor,
+        user_name: this.user_name,
+        page: this.currentPage,
+        per_page: this.perPage
+      };
+      this.getListHistory(dataForm);
+    },
 
     logout() {
       this.$router.push("/admin/login");
@@ -204,7 +231,7 @@ export default {
         const data = encodeURI(csvContent);
         const link = document.createElement("a");
         link.setAttribute("href", data);
-        link.setAttribute("download", "vongquaycungdinh" + timestamp + ".csv");
+        link.setAttribute("download", "vongquaycungdinh" + timestamp + "_" + this.currentPage + ".csv");
         link.click();
       }
     },
@@ -225,7 +252,9 @@ export default {
       const dataForm = {
         customer_id: this.id,
         distributor: this.distributor,
-        user_name: this.user_name
+        user_name: this.user_name,
+        page: this.currentPage,
+        per_page: this.perPage
       };
       this.getListHistory(dataForm);
     },

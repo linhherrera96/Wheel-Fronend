@@ -26,7 +26,7 @@ export default new Vuex.Store({
 
     getListHistoryAll({ commit }) {
       Api.requestServer1
-        .get(`admin/reward-histories/list`)
+        .get(`admin/reward-histories/list?per_page=100`)
         .then((response) => {
           const { data } = response;
           if (data.success) {
@@ -39,9 +39,12 @@ export default new Vuex.Store({
       const customer_id = request.customer_id;
       const distributor = request.distributor;
       const user_name = request.user_name;
+      const page = request.page;
+      const per_page = request.per_page;
+      console.log(request)
       Api.requestServer1
         .get(
-          `admin/reward-histories/list?customer_id=${customer_id}&distributor=${distributor}&user_name=${user_name}`
+          `admin/reward-histories/list?customer_id=${customer_id}&distributor=${distributor}&user_name=${user_name}&page=${page}&per_page=${per_page}`
         )
         .then((response) => {
           const { data } = response;
